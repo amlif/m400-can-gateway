@@ -1,0 +1,30 @@
+name: Fehler melden / Bug report
+description: Etwas funktioniert nicht wie beschrieben / Something does not work as described
+labels: [bug]
+body:
+  - type: input
+    id: fw
+    attributes:
+      label: Firmware-Version
+      placeholder: "3.1.0"
+    validations:
+      required: true
+  - type: input
+    id: hw
+    attributes:
+      label: Motor, Display, Board / Motor, display, board
+      placeholder: "M400 CR X10B, DP C221.CAN, ESP32-C6-DevKitC-1 4 MB"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Was passiert? Was hast du erwartet? / What happens? What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Protokoll / Log
+      description: Weboberfläche → Diagnose → Protokoll (kopieren). Bitte keine Passwörter. / Web UI → Diagnostics → Log. No passwords please.
+      render: text

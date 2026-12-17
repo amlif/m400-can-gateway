@@ -1,0 +1,81 @@
+# Baut die Firmware für 4 MB und 16 MB bei jedem Push und Pull Request.
+# Bei einem Versions-Tag (v3.1.0 …) entsteht daraus ein Release mit allen Dateien.
+# GitHub hängt an jede Release-Datei eine SHA-256-Prüfsumme; das Gateway lädt nur geprüfte Updates.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write
+
+env:
+  ESP32_CORE: "4.0.0"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Weboberfläche prüfen (webui.h aktuell?)
+        run: python3 firmware/tools/make_webui.py --check
+      - name: Fahrtenbuch am PC testen
+        run: sh firmware/test/run.sh
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - board: 4mb
+            fqbn: esp32:esp32:esp32c6:CDCOnBoot=cdc,PartitionScheme=custom
+            maxsize: 1769472
+            flags: ""
+          - board: 16mb
+            fqbn: esp32:esp32:esp32c6:CDCOnBoot=cdc,FlashSize=16M,PartitionScheme=custom
+            maxsize: 4194304
+            flags: -DOTA_ASSET_NAME=\"bafang-gateway-16mb-update.bin\"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: ESP32-Kern installieren
+        run: |
+          arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core install esp32:esp32@${ESP32_CORE} --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+      - name: Bauen (${{ matrix.board }})
+        run: |
+          cp firmware/partitions/${{ matrix.board }}.csv firmware/BafangGateway/partitions.csv
+          arduino-cli compile --fqbn "${{ matrix.fqbn }}" \
+            --build-property "upload.maximum_size=${{ matrix.maxsize }}" \
+            --build-property "compiler.cpp.extra_flags=${{ matrix.flags }}" \
+            --output-dir out firmware/BafangGateway
+          mkdir -p dist
+          cp out/BafangGateway.ino.bin        dist/bafang-gateway-${{ matrix.board }}-update.bin
+          cp out/BafangGateway.ino.merged.bin dist/bafang-gateway-${{ matrix.board }}-komplett.bin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-${{ matrix.board }}
+          path: dist/*.bin
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Versionsnummer prüfen
+        run: |
+          v=$(grep -oP '#define FW_VERSION "\K[^"]+' firmware/BafangGateway/BafangGateway.ino)
+          [ "v$v" = "${GITHUB_REF_NAME}" ] || (echo "Tag ${GITHUB_REF_NAME} passt nicht zu FW_VERSION $v" && exit 1)
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.bin
+          generate_release_notes: true

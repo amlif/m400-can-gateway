@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anleitung Bafang-Gateway</title>
+<style>
+img.plan{width:100%;height:auto;border:1px solid #ddd;border-radius:6px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid #ddd;vertical-align:top}
+body{max-width:760px;margin:0 auto;padding:20px 16px 60px;font:17px/1.6 system-ui,sans-serif;color:#111;background:#fff}
+h1{font-size:30px;line-height:1.15;margin:0 0 6px}
+h2{font-size:22px;margin:36px 0 8px;padding-top:12px;border-top:2px solid #00a862}
+h3{font-size:18px;margin:20px 0 4px}
+.info{background:#eafaf2;border-left:5px solid #00a862;padding:10px 14px;margin:14px 0}
+.warn{background:#fdecea;border-left:5px solid #d1453b;padding:10px 14px;margin:14px 0}
+li{margin:5px 0}
+code{background:#f1f1f1;padding:1px 5px;border-radius:3px}
+@media print{h2{break-after:avoid}.warn,.info{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<h1>Bafang-Gateway: Bau und Einbau Schritt für Schritt</h1>
+<p>Stand Dezember 2026, Firmware 3.1. Diese Anleitung gehört zum Projekt Bafang-Gateway. Du kannst sie im Browser öffnen oder ausdrucken.</p>
+
+<div class="warn"><strong>Haftungsausschluss:</strong> Nachbau, Einbau und Nutzung erfolgen ausschließlich auf eigene Gefahr. Es wird keinerlei Garantie oder Gewährleistung übernommen, und die Autoren haften, soweit gesetzlich zulässig, nicht für Schäden an Fahrrad, Motor, Akku oder anderen Sachen, für Unfälle, Verletzungen, Bußgelder oder den Verlust von Garantie und Versicherungsschutz. Arbeiten am Akku und an der Fahrrad-Elektrik können Kurzschlüsse und Brände verursachen. Mehr dazu in Kapitel 13 und in der Datei <code>README.md</code>.</div>
+
+<div class="warn"><strong>Ehrlicher Stand:</strong> Die Firmware 3.1 läuft auf einem echten ESP32-C6 am Schreibtisch, mit Weboberfläche, Fahrtenbuch und Home Assistant. Die Berechnung der Werte für den Motor ist mit dem echten Programmcode getestet. Schaltplan und Bauteile sind Punkt für Punkt gegen die Datenblätter geprüft, siehe <code>pruefprotokoll.md</code>. Am Prototyp-Rad (Bafang M400, Steuerung CR X10B, Display DP C221.CAN) ist das Gateway angeschlossen: Es reicht alle Nachrichten durch, erkennt den Motor und schreibt Radgröße und Umfang mit Gegenprobe. Längere Fahrerfahrung und andere Räder fehlen noch. Geh deshalb die Schritte der Reihe nach durch und prüf nach jedem Schritt, ob alles wie beschrieben funktioniert.</div>
+
+<h2>1. Was das Gerät macht</h2>
+<p>Das Gerät kommt zwischen Motorkabel und Display. Auf dem Kabel laufen die Nachrichten zwischen Motor und Display hin und her. Ein kleiner Computer, der ESP32-C6, liest sie mit und reicht sie weiter.</p>
+<p>Im Motor stehen drei Werte zusammen: die Geschwindigkeitsgrenze, die Zollgröße und der Radumfang. Zu jeder Zollgröße erlaubt der Motor nur einen bestimmten Bereich für den Umfang, bei 29 Zoll zum Beispiel 1880 bis 2510 Millimeter. Das Gateway schreibt diese drei Werte immer zusammen und passend zueinander.</p>
+<p>Es gibt zwei Betriebsarten:</p>
+<ul>
+<li><strong>Original:</strong> Im Motor stehen deine Originalwerte, wie ab Werk, zum Beispiel 25 km/h, 28 Zoll und 2249 Millimeter Umfang.</li>
+<li><strong>Schnell:</strong> Das Gateway schreibt Werte für deine Wunschgeschwindigkeit, zum Beispiel 35 km/h. Der Motor bekommt dafür ein kleineres Rad eingetragen, bei 35 km/h zum Beispiel 24 Zoll mit 1606 Millimetern. Er glaubt dann, du fährst langsamer, und hilft länger mit. Die Geschwindigkeitsgrenze selbst bleibt bei 25 km/h, denn eine höhere Grenze lässt die Motor-Firmware nicht zu.</li>
+</ul>
+<p><strong>Das Display zeigt immer die echte Geschwindigkeit.</strong> Das Gateway rechnet die Geschwindigkeit, die Tagesstrecke und die Reichweite auf dem Weg zum Display auf dein echtes Rad um.</p>
+<p>Umgeschaltet wird nur im Stand und erst, wenn die Wahl 3 Sekunden gleich bleibt. Danach liest das Gateway die Werte aus dem Motor zurück und prüft, ob sie wirklich übernommen wurden.</p>
+<p>Bevor du das Rad auf der Webseite eingerichtet hast, schreibt das Gateway gar nichts in den Motor. Es reicht dann nur die Nachrichten durch.</p>
+<p>Bedient wird alles über die Webseite des Gateways am Handy, siehe Kapitel 8. Ein Taster oder Schalter ist nicht nötig, geht aber zusätzlich.</p>
+
+<div class="warn"><strong>Wichtig:</strong> Im Modus Schnell darfst du nicht auf öffentlichen Wegen fahren, sonst fährst du ohne Versicherung und ohne Zulassung. Für die Straße schaltest du auf Original.</div>
+
+<h2>2. Die Dateien im Projekt</h2>
+<ul>
+<li><code>hardware/bauanleitung.html</code>: diese Anleitung</li>
+<li><code>hardware/schaltplan.html</code>: Schaltplan mit Klemmenplan und Stückliste, im Browser öffnen</li>
+<li><code>hardware/bafang_gateway_schaltplan.svg</code>: das Schaltplan-Bild einzeln</li>
+<li><code>hardware/pruefprotokoll.md</code>: die technische Prüfung jedes Bauteils mit Rechnung und Quelle</li>
+<li>Releases auf GitHub: fertige Programmdateien zum Aufspielen, siehe Kapitel 6</li>
+<li><code>firmware/BafangGateway/</code>: das Programm für den ESP32 mit Webseite (<code>webui.h</code>), Fahrtenbuch (<code>rides.h</code>) und Home-Assistant-Anbindung (<code>ha_mqtt.h</code>)</li>
+<li><code>firmware/partitions/4mb.csv</code> und <code>16mb.csv</code>: die Speicheraufteilung, nur zum Selberbauen nötig</li>
+<li><code>enclosure/bafang_gateway_gehaeuse.scad</code>: das Gehäuse für den 3D-Drucker</li>
+<li><code>enclosure/gehaeuse_druck.stl</code> und Bilder: Druckdatei und Ansichten, <code>bestueckung_oben.png</code> zeigt, wo welches Teil hinkommt</li>
+<li><code>homeassistant/</code>: Vorlagen für Home Assistant (Benachrichtigung nach der Fahrt, Dashboard, Statistik)</li>
+</ul>
+
+<h2>3. Einkaufsliste</h2>
+<p>Jedes Teil hat ein Kurzzeichen. Dasselbe Zeichen findest du im Schaltplan und in den Lötschritten. So weißt du immer, welches Teil gemeint ist.</p>
+<h3>Das brauchst du immer</h3>
+<table>
+<tr><th>Zeichen</th><th>Teil</th><th>Wofür</th></tr>
+<tr><td>A1</td><td>ESP32-C6 DevKit, 4 MB oder 16 MB Flash</td><td>Das Gehirn. Es liest die Nachrichten, rechnet um und schickt sie weiter.</td></tr>
+<tr><td>T0, T1</td><td>Zwei CAN-Module WCMCU-230 mit Chip SN65HVD230, 16 × 14,5 mm, alle Lötpunkte in einer Reihe</td><td>Übersetzer zwischen ESP und Fahrradkabel. T0 für die Motorseite, T1 für die Displayseite.</td></tr>
+<tr><td>U1</td><td>Spannungswandler HW-788, 7–100 V auf 5 V, 25,8 × 16,5 mm (AliExpress, Variante „5v“ wählen). Sein Einschalteingang EN kommt an VIN+ (Variante A) oder über R1 an die Einschaltleitung PL (Variante B), siehe 4c.</td><td>Macht aus den 36 bis 42 Volt vom Akku 5 Volt für den ESP. Läuft nur, solange das Rad an ist. Vor dem Einbau allein testen, siehe Schritt 6.</td></tr>
+<tr><td>F1</td><td>Feinsicherung 500 mA flink, klein 3,6 × 10 mm mit Drähten</td><td>Schützt Kabel und Akku, falls etwas kurzschließt. Wird eingelötet und mit Schrumpfschlauch isoliert, ein Kabelhalter wäre zu lang fürs Gehäuse. Nicht weglassen.</td></tr>
+<tr><td>R5</td><td>Ein Widerstand 10 Kiloohm</td><td>Hält die Sendeleitung zum Motor ruhig, solange der ESP startet. Empfohlen, siehe Schritt 2.</td></tr>
+<tr><td>X1, X2</td><td>Bafang-Verlängerung, 5-polig</td><td>Wird in der Mitte durchgeschnitten. X1 ist das Ende zum Motor, X2 das Ende zum Display. Kauf eine zweite als Notfall-Ersatz.</td></tr>
+</table>
+<h3>Nur wenn du sie brauchst</h3>
+<table>
+<tr><th>Zeichen</th><th>Teil</th><th>Wann</th></tr>
+<tr><td>S1</td><td>Kleiner Taster, Kippschalter oder Reedkontakt mit Magnet</td><td>Wenn du ohne Handy umschalten willst.</td></tr>
+<tr><td>R1, R2</td><td>Widerstände 10 Kiloohm und 100 Kiloohm</td><td>Nur bei Variante B, wenn P+ auch bei ausgeschaltetem Rad volle Akkuspannung hat, siehe 4c.</td></tr>
+<tr><td>D1</td><td>Schottky-Diode 1N5819</td><td>Optional zwischen Wandler und ESP. Nicht nötig, solange am Rad nie ein USB-Kabel steckt.</td></tr>
+<tr><td>R6</td><td>Widerstand 10 Kiloohm</td><td>Nicht nötig: GPIO 6 hat nach dem Start einen eingebauten Pull-up.</td></tr>
+</table>
+<h3>Kleinkram</h3>
+<p>Vier Senkkopfschrauben M3 × 12 (ISO 10642 oder DIN 7991, Innensechskant oder Kreuz), am besten Edelstahl, 1,5 Millimeter Silikonschnur (oder Dichtmasse), Platinenschutzlack zum Sprühen (zum Beispiel Plastik 70), kleine und große Kabelbinder, dünne Litze 0,25 Quadratmillimeter, Schrumpfschlauch, Schaumklebeband.</p>
+<div class="info"><strong>Bitte nicht verwechseln:</strong> Fertige CAN-USB-Adapter (zum Beispiel UCAN) passen nicht an den ESP, sie haben keine Anschlüsse für Senden und Empfangen. Sie sind aber gut, um am Laptop mitzulesen. Nimm auch keinen TJA1050, der versteht die 3,3 Volt vom ESP nicht sicher. Und keinen Traco TSR 1-2450, der verträgt nur 36 Volt.</div>
+
+<h2>4. Vorher messen</h2>
+<h3>4a. Echter Radumfang</h3>
+<ol>
+<li>Pumpe den Hinterreifen auf den normalen Druck auf.</li>
+<li>Mach eine Kreidemarke auf den Reifen und eine auf den Boden.</li>
+<li>Setz dich aufs Rad und rolle genau eine Umdrehung geradeaus.</li>
+<li>Miss den Abstand der beiden Bodenmarken in Millimetern, zum Beispiel 2249.</li>
+</ol>
+<p>Diese Zahl vergleichst du in Kapitel 7 mit dem Wert, den das Gateway aus dem Motor liest. Weichen beide deutlich ab, trag auf der Webseite deinen gemessenen Wert ein.</p>
+
+<h3>4b. Abschlusswiderstand</h3>
+<p>Auf jedem CAN-Modul sitzt ein kleiner Widerstand mit 120 Ohm, auf der Platine steht meist „121“ oder „R120“. Ob er drauf bleibt, zeigt eine Messung.</p>
+<ol>
+<li>Akku raus oder ausschalten.</li>
+<li>Stell das Multimeter auf Ohm.</li>
+<li>Steck die aufgeschnittene Verlängerung nur an den Motor. Miss an den losen Drähten von X1 zwischen CAN_H und CAN_L.</li>
+<li>Steck sie dann nur ans Display und miss genauso an X2.</li>
+</ol>
+<p>Für jede Seite gilt:</p>
+<ul>
+<li><strong>Etwa 120 Ohm:</strong> Das Gerät hat einen eigenen Widerstand. Der Widerstand auf dem Modul dieser Seite bleibt drauf.</li>
+<li><strong>Etwa 60 Ohm:</strong> Auf dieser Seite sind schon zwei. Der Widerstand auf dem Modul dieser Seite kommt runter, also vorsichtig ablöten.</li>
+<li><strong>Sehr hoch oder gar kein Wert:</strong> Das Gerät hat keinen eigenen. Der Widerstand auf dem Modul bleibt drauf. Später zeigt die Webseite unter Diagnose, ob der Bus sauber läuft.</li>
+</ul>
+<p>Welcher Draht CAN_H und CAN_L ist, steht nicht zuverlässig an den Farben. Im Zweifel miss alle Drahtpaare durch. Das Paar mit etwa 120 oder 60 Ohm ist CAN. Schreib dir Farben und Messwerte auf.</p>
+
+<h3>4c. Wie schaltet dein Rad P+?</h3>
+<p>Das Gateway soll sich mit dem Rad ein- und ausschalten. Davon hängt ab, wie der Wandler U1 angeschlossen wird.</p>
+<ol>
+<li>Verlängerung wieder normal einstecken. Akku einschalten, das Display bleibt aus.</li>
+<li>Miss an den losen Drähten die Spannung zwischen P+ und GND und zwischen PL und GND.</li>
+<li>Schalte das Display ein und miss beides noch einmal.</li>
+</ol>
+<ul>
+<li><strong>Variante A: P+ aus unter 6 Volt, an volle Akkuspannung.</strong> Das Rad schaltet P+ selbst. Am Prototyp waren es aus etwas über 3 Volt und an 36 Volt. Der Wandler braucht mindestens 7 Volt und läuft deshalb nur, solange das Rad an ist. EN kommt an VIN+, PL wird nur durchgeschleift.</li>
+<li><strong>Variante B: P+ auch ausgeschaltet mit voller Akkuspannung, PL aus etwa 0 Volt und an mehrere Volt.</strong> Dann schaltet PL den Wandler über R1 und R2, siehe Schritt 4.</li>
+<li><strong>Passt keins von beiden:</strong> Nicht weiterbauen. Öffne auf GitHub eine Fehlermeldung mit deinen Messwerten.</li>
+</ul>
+
+<h2>5. Zusammenlöten</h2>
+<p>Hier ist der Schaltplan. Rot ist der Strom, blau der CAN-Bus. Größer und mit Klemmenplan findest du ihn in <code>schaltplan/index.html</code>.</p>
+<img class="plan" src="bafang_gateway_schaltplan.svg" alt="Schaltplan des Gateways mit allen Kurzzeichen">
+<div class="warn">Lötest du am ESP, steck ihn vorher vom USB ab. Am Rad nur mit ausgeschaltetem Akku arbeiten.</div>
+<div class="info">Die Drähte direkt an die Lötpunkte von ESP und Modulen löten. Unter dem ESP dürfen keine Stiftleisten herausstehen. Der ESP wird mit etwa 2 mm dickem Schaumklebeband direkt auf den Boden geklebt, zwei kleine Stege vorn und hinten halten ihn in Position. Oben auf der Chip-Seite sind Stifte bis 12 mm Höhe eingeplant.</div>
+
+<h3>Schritt 1: Durchschleifen von X1 nach X2</h3>
+<p>Diese drei Leitungen gehen nicht zum ESP, sie werden einfach wieder verbunden:</p>
+<ul>
+<li>P+ von X1 mit P+ von X2</li>
+<li>PL von X1 mit PL von X2</li>
+<li>GND von X1 mit GND von X2</li>
+</ul>
+<p>An P+ und GND lötest du zusätzlich je einen dünnen Draht an. Die gehen zur Stromversorgung in Schritt 4.</p>
+
+<div class="info">Die CAN-Module stehen später hochkant mit den Lötpunkten nach oben. Über ihnen sind nur etwa 2,5 Millimeter Platz bis zum Deckel. Löte die Drähte deshalb flach an: Draht von der Rückseite durch das Loch stecken, auf der Vorderseite verlöten und den Draht flach an der Platine entlang nach unten führen. Keine Stiftleiste einlöten.</div>
+<h3>Schritt 2: CAN-Modul T0 für die Motorseite</h3>
+<ul>
+<li>CAN_H von X1 an CANH von T0, CAN_L von X1 an CANL von T0</li>
+<li>CTX von T0 an GPIO 4 vom ESP</li>
+<li>CRX von T0 an GPIO 5 vom ESP</li>
+<li>3V3 von T0 an 3V3 vom ESP, GND von T0 an GND</li>
+<li>Empfohlen: Widerstand R5, ein Bein an GPIO 4, das andere an 3V3. GPIO 4 hat laut Datenblatt beim Start keinen eingebauten Pull-up. Ohne R5 kann das Modul in der halben Sekunde, in der der ESP startet, den Bus zum Motor stören. Wer ihn weglässt, prüft mit zehnmal Aus- und Einschalten, dass das Display nie einen Fehler zeigt.</li>
+</ul>
+
+<h3>Schritt 3: CAN-Modul T1 für die Displayseite</h3>
+<ul>
+<li>CAN_H von X2 an CANH von T1, CAN_L von X2 an CANL von T1</li>
+<li>CTX von T1 an GPIO 6 vom ESP</li>
+<li>CRX von T1 an GPIO 7 vom ESP</li>
+<li>3V3 von T1 an 3V3 vom ESP, GND von T1 an GND</li>
+<li>Einen Widerstand an GPIO 6 brauchst du nicht. Der Pin hat nach dem Start einen eingebauten Pull-up.</li>
+</ul>
+
+<h3>Schritt 4: Stromversorgung</h3>
+<ol>
+<li>Vom P+-Abzweig zuerst die Sicherung F1, direkt am Abzweig.</li>
+<li>Von F1 in den Eingang VIN+ von U1. Den Masse-Pin von U1 an GND.</li>
+<li><strong>Variante A:</strong> Den Anschluss EN von U1 mit VIN+ verbinden, am besten direkt am Wandler mit einer kurzen Drahtbrücke. Von PL wird nichts abgezweigt.</li>
+<li><strong>Variante B:</strong> Vom PL-Draht einen Abzweig über den Widerstand R1 (10 Kiloohm) an EN von U1. EN dann <strong>nicht</strong> an VIN+ legen, sonst läuft der Wandler immer. Den Widerstand R2 (100 Kiloohm) direkt am Wandler von EN nach GND löten. Beide Widerstände mit Schrumpfschlauch isolieren.</li>
+<li>Vom 5-Volt-Ausgang von U1 an den Pin 5V vom ESP. Wer die Diode D1 einbaut, setzt sie dazwischen, der Ring zeigt zum ESP.</li>
+</ol>
+
+<h3>Schritt 5: Taster oder Schalter S1 (optional)</h3>
+<ul>
+<li>Ein Draht an GPIO 2, der andere an GND. Ohne S1 bleibt GPIO 2 einfach frei.</li>
+<li>Auf der Webseite stellst du ein, was dran hängt: „nur Webseite“, „Taster“ oder „Kippschalter“.</li>
+</ul>
+
+<h3>Schritt 6: Prüfen, bevor zum ersten Mal Strom drauf kommt</h3>
+<ol>
+<li>Mit dem Multimeter auf Durchgang: Zwischen P+ und GND darf <strong>kein</strong> Piepen kommen.</li>
+<li>Zwischen 5V und GND am ESP darf auch kein Piepen kommen.</li>
+<li>Jede Verbindung aus der Liste oben einmal mit Durchgang nachprüfen und abhaken.</li>
+<li>Erster Strom ohne ESP: U1 allein anschließen, Akku ein, <strong>Display aus</strong>. Am Ausgang von U1 müssen etwa 0 Volt sein.</li>
+<li>Nur Variante B, Ruhestrom messen: Multimeter auf Milliampere stellen und in die Plusleitung zu U1 schalten, Display weiter aus. Gut sind Werte unter 0,05 Milliampere. Bei mehr als 0,1 Milliampere das Gateway nicht fest ans Rad bauen.</li>
+<li>Display einschalten: Jetzt müssen am Ausgang von U1 etwa 5 Volt sein, hinter D1 etwa 4,6 Volt. Kommt nichts, prüf bei Variante A die Brücke von EN nach VIN+, bei Variante B R1 und die PL-Leitung.</li>
+<li>Erst dann den ESP anschließen. Danach noch einmal mit ausgeschaltetem Rad am Pin 5V des ESP messen: fast 0 Volt, und das WLAN „Bafang-GW-…“ muss verschwinden.</li>
+</ol>
+<div class="info">Die CAN-Leitungen schön verdrillt lassen. Kurze Drähte, 0,25 Quadratmillimeter reicht für alles. Die Pins 8, 9, 12, 13 und 15 am ESP nicht benutzen.</div>
+
+<h2>6. Programm aufspielen</h2>
+<h3>Einfachster Weg: fertige Datei, ganz ohne Arduino</h3>
+<p>Die Firmware ist schon fertig gebaut und liegt im Ordner <code>firmware/fertig</code>. Dein Rad stellst du später auf der Webseite ein, deshalb passt die Datei für jedes Rad.</p>
+<ol>
+<li>Öffne am Laptop im Browser Chrome oder Edge die Seite <code>https://espressif.github.io/esptool-js/</code>. Das ist das offizielle Aufspiel-Werkzeug von Espressif. Genauso gut geht <code>https://web.esphome.io</code>: dort „Connect“, dann „Install“ (nicht „Prepare for first use“) und die Datei wählen.</li>
+<li>Steck den ESP per USB an, ohne Akku. Klick auf „Connect“ und wähl den Anschluss aus.</li>
+<li>Trag bei „Flash Address“ <code>0x0</code> ein und wähl die Datei <code>bafang-gateway-4mb-komplett.bin</code> aus dem neuesten Release (beim 16-MB-Board <code>bafang-gateway-16mb-komplett.bin</code>).</li>
+<li>Klick auf „Program“ und warte, bis es fertig ist. Dann den ESP kurz abstecken und wieder anstecken.</li>
+</ol>
+<p>Das ist nur einmal nötig. Das Komplettabbild legt dabei auch die Speicheraufteilung an. Spätere Updates gehen über die Webseite: entweder direkt von GitHub oder mit der Datei <code>bafang-gateway-4mb-update.bin</code> (beim 16-MB-Board <code>bafang-gateway-16mb-update.bin</code>), siehe Kapitel 8.</p>
+<h3>Alternativ: selbst bauen mit der Arduino IDE</h3>
+<p>Das brauchst du nur, wenn du am Programm etwas änderst.</p>
+<ol>
+<li>Installiere die <strong>Arduino IDE</strong> von arduino.cc.</li>
+<li>Öffne Datei, Einstellungen. Trag bei „Zusätzliche Boardverwalter-URLs“ ein: <code>https://espressif.github.io/arduino-esp32/package_esp32_index.json</code></li>
+<li>Öffne Werkzeuge, Board, Boardverwalter. Such „esp32“ von Espressif und installiere Version 4.0 oder neuer.</li>
+<li>Öffne die Datei <code>firmware/BafangGateway/BafangGateway.ino</code>.</li>
+<li>Kopier die Datei <code>firmware/partitions/4mb.csv</code> in den Ordner <code>firmware/BafangGateway</code> und nenn sie dort <code>partitions.csv</code> (beim 16-MB-Board <code>16mb.csv</code>).</li>
+<li>Stell unter Werkzeuge ein: Board „ESP32C6 Dev Module“, „USB CDC On Boot: Enabled“ und Partition Scheme „Custom“. Das ist wichtig, sonst fehlt der Fahrtenspeicher und spätere Updates übers Handy gehen nicht.</li>
+<li>Steck den ESP per USB an. Den Akku dabei noch nicht anschließen. Wähl unter Werkzeuge, Port den neuen Anschluss.</li>
+<li>Klick auf den Pfeil „Hochladen“.</li>
+</ol>
+<div class="info">Kommt eine rote Fehlermeldung, kopier sie komplett und häng sie an eine Fehlermeldung auf GitHub an.</div>
+<p>Den Radumfang musst du nicht mehr im Programm eintragen. Das machst du gleich auf der Webseite.</p>
+
+<h2>7. Erster Test, noch ohne Gehäuse</h2>
+<div class="warn"><strong>Kein USB-Kabel, solange das Gateway am Rad hängt.</strong> Der Wandler hängt ohne Diode direkt am 5-Volt-Pin, und ob dein ESP-Board selbst eine Schutzdiode hat, ist nicht sicher. Ohne sie würden Laptop und Akku gegeneinander arbeiten. Am Rad machst du alles über die Webseite.</div>
+<div class="info"><strong>Vorher:</strong> Im Motor müssen die Originalwerte stehen, also 25 km/h, deine echte Zollgröße und dein Umfang ab Werk. Hast du früher etwas verstellt, zum Beispiel mit OpenBafangTool, stell es vorher zurück. Das Gateway übernimmt die Werte gleich als Grundlage.</div>
+<ol>
+<li>Hinterrad anheben, zum Beispiel im Montageständer.</li>
+<li>Gateway zwischen Motorkabel und Display stecken.</li>
+<li>Rad einschalten. Das Display muss ganz normal angehen. Wenn nicht: sofort ausschalten, das Gateway rausnehmen und bei Schritt 4b und 5 nachsehen.</li>
+<li>Die Lampe auf dem ESP leuchtet weiß: Das Gateway ist noch nicht eingerichtet und schreibt nichts in den Motor.</li>
+<li>Mit dem Handy ins WLAN des Gateways, siehe Kapitel 8. Die Seite „Fahren“ zeigt oben die drei Einrichtungsschritte. Geh sie der Reihe nach durch: Gerätepasswort, Rad übernehmen, Wunschgeschwindigkeit.</li>
+<li>Beim Rad auf „Werte aus dem Motor lesen“ tippen. Es müssen 25 km/h, deine Zollgröße und dein Originalumfang erscheinen. Dann „Rad speichern“.</li>
+<li>Auf der Seite „Fahren“ „Schnell“ antippen. Nach ein paar Sekunden steht auf der Seite „Diagnose“ unter „Jetzt im Motor“ dasselbe wie unter „Schnell (berechnet)“, und im Protokoll „Geschrieben und bestaetigt“.</li>
+<li>Dann „Original“ antippen. Jetzt müssen wieder deine Originalwerte im Motor stehen.</li>
+<li>Pedal von Hand drehen, Motor läuft kurz. Das Display zeigt eine Geschwindigkeit, und die Webseite zeigt dieselbe groß an.</li>
+<li>Auf der Seite „Diagnose“: Verworfen, Bus-Off und Error-Passive müssen bei 0 bleiben.</li>
+<li>Kurz aus- und wieder einschalten: Das Display darf beim Start keinen Fehler zeigen. Das Gateway braucht etwa eine halbe Sekunde zum Starten.</li>
+</ol>
+
+<h3>Was die bunte Lampe auf dem ESP bedeutet</h3>
+<ul>
+<li><strong>Weiß:</strong> Noch nicht eingerichtet, das Gateway schreibt nichts in den Motor</li>
+<li><strong>Grün:</strong> Original aktiv</li>
+<li><strong>Blau:</strong> Schnell aktiv</li>
+<li><strong>Gelb blinkend:</strong> Umschaltung wartet, meistens weil das Rad noch dreht</li>
+<li><strong>Rot blinkend:</strong> Es kommen keine Nachrichten vom Motor</li>
+<li><strong>Rot dauerhaft:</strong> Der Motor hat die Werte nicht übernommen, oder der ESP konnte den CAN-Teil nicht starten. Die Webseite sagt, was davon.</li>
+<li><strong>Kurzes violettes Blitzen alle 2 Sekunden:</strong> Das WLAN ist an</li>
+</ul>
+
+<h3>Probefahrt auf Privatgelände</h3>
+<p>Nimm eine GPS-App auf dem Handy mit, zum Beispiel einen Fahrrad-Tacho. Vergleich die Anzeige im Display mit dem Handy, in beiden Modi. Der Unterschied sollte unter 1 bis 2 km/h liegen. Schau nach der Fahrt auch, ob der Kilometerzähler im Display ungefähr die gefahrene Strecke zeigt.</p>
+<p><strong>Schiebehilfe:</strong> Probier sie in beiden Modi. Im Modus Schnell läuft sie etwas schneller, weil der Motor ein kleineres Rad eingetragen hat.</p>
+
+<h2>8. Die Webseite auf dem Gateway</h2>
+<p>Das Gateway macht ein eigenes kleines WLAN auf. Es ist mit deinem Gerätepasswort geschützt und geht von selbst wieder aus, damit es nicht ständig sendet. Zuhause kann es sich zusätzlich mit deinem Heim-WLAN verbinden, dann gehen auch Updates aus dem Internet.</p>
+<h3>WLAN einschalten</h3>
+<ul>
+<li><strong>Bei jedem Einschalten des Rades</strong> geht das WLAN an. Die LED blitzt dann alle 2 Sekunden violett.</li>
+<li><strong>Mit Taster:</strong> 3 Sekunden gedrückt halten, dann geht es jederzeit an. Kurz drücken wechselt den Modus.</li>
+<li><strong>Mit Kippschalter oder Reedkontakt:</strong> innerhalb von 6 Sekunden 6-mal umlegen. Beim Reedkontakt den Magneten 3-mal kurz ran und wieder weg.</li>
+<li>Es geht von selbst wieder aus, wenn 10 Minuten lang niemand die Seite benutzt. Die Zeit stellst du auf der Seite „Verbindung“ ein. 0 heißt: dauerhaft an.</li>
+</ul>
+<h3>Verbinden</h3>
+<ol>
+<li>Am Handy in den WLAN-Einstellungen das Netz „Bafang-GW-…“ wählen. Die letzten vier Zeichen sind bei jedem Gerät anders.</li>
+<li>Meist geht die Seite von selbst auf. Sonst im Browser <code>192.168.4.1</code> eintippen.</li>
+<li>Zuhause, wenn das Heim-WLAN eingetragen ist, geht die Seite auch aus deinem normalen WLAN. Die Adresse steht nach dem Verbinden auf der Seite „Verbindung“, und dein Router zeigt das Gerät unter dem Namen „bafang-gateway“.</li>
+<li>Ist ein Gerätepasswort gesetzt, fragt die Seite danach. Das Handy merkt sich die Anmeldung.</li>
+</ol>
+<h3>Die fünf Seiten</h3>
+<p>Die Seite gibt es auf Deutsch, Englisch und Russisch, die Sprache lässt sich umstellen.</p>
+<ul>
+<li><strong>Fahren:</strong> die echte Geschwindigkeit groß, darunter Akku, Leistung, Trittfrequenz, Motortemperatur, Tagesstrecke und Reichweite. Mit zwei großen Knöpfen schaltest du zwischen Original und Schnell um. Solange die Einrichtung fehlt, stehen oben die drei Schritte mit einem Link zur passenden Seite. Darunter die Werte der aktuellen Fahrt.</li>
+<li><strong>Fahrten:</strong> das Fahrtenbuch. Kilometer und Energie gesamt, der gelernte Verbrauch, wie voll der Speicher für Messpunkte ist und die letzten Fahrten. Jede Fahrt lässt sich als Tabelle (CSV) herunterladen. Gespeichert wird beim Anhalten und alle 30 Sekunden, es geht also nichts verloren, wenn sich das Rad abschaltet. Im Modus Schnell speichert das Gateway nur die Summen, keine Messpunkte und kein Tempo. Der Knopf „Testfahrt“ geht nur am Schreibtisch ohne Motor.</li>
+<li><strong>Rad &amp; Tempo:</strong>
+<ul>
+<li><strong>1. Rad:</strong> „Werte aus dem Motor lesen“ holt Zollgröße, Umfang und Grenze. Du kannst den Umfang auch selbst eintragen, wenn du ihn genauer gemessen hast. Die Seite prüft, ob er zur Zollgröße passt. Eine Grenze über 25 km/h nimmt sie nicht an, denn das wären keine Originalwerte.</li>
+<li><strong>2. Schnell-Modus:</strong> die Wunschgeschwindigkeit. Darunter steht im Klartext, was das Gateway in den Motor schreiben wird.</li>
+<li><strong>Bedienung:</strong> womit umgeschaltet wird, „Beim Einschalten immer Original“ (empfehlenswert) und die LED-Helligkeit. Unter „Erweitert“ schaltest du das Umrechnen von Tagesstrecke und Reichweite.</li>
+<li><strong>Fahrtenbuch und Zubehör:</strong> Fahrten aufzeichnen an oder aus. Der Hitzeschutz: Ist der Motor im Modus Schnell 30 Sekunden lang heißer als der eingestellte Wert, schaltet das Gateway beim nächsten Halt auf Original, bis zum nächsten Einschalten. 0 heißt aus. Außerdem zwei freie Pins für Zubehör: einen GPS-Empfänger für die Strecke und einen Nachlauf-Ausgang, der das Gateway nach dem Ausschalten kurz am Strom hält, bis die Fahrt gesendet ist. Beides ist für später gedacht und muss nicht angeschlossen sein. Eingetragen bleibt dann −1.</li>
+</ul></li>
+<li><strong>Verbindung:</strong> Gerätepasswort, Heim-WLAN, Home Assistant, Firmware-Update und das Verhalten des Gateway-WLANs.</li>
+<li><strong>Diagnose:</strong> was jetzt im Motor steht, was im Modus Original und im Modus Schnell geschrieben würde, der Umrechnungsfaktor, Zähler für Nachrichten und Fehler, das Protokoll und ein CAN-Mitschnitt zum Herunterladen. Den kannst du bei Problemen einer Fehlermeldung auf GitHub anhängen. Dazu Neustart und Werkseinstellungen.</li>
+</ul>
+<h3>Home Assistant</h3>
+<p>Das Gateway meldet sich selbst in Home Assistant an. Du brauchst dafür das Heim-WLAN und einen MQTT-Server, zum Beispiel das Mosquitto-Add-on. Auf der Seite „Verbindung“ unter Home Assistant trägst du ein:</p>
+<ul>
+<li>MQTT einschalten</li>
+<li>Server: die Adresse deines MQTT-Servers, meist die von Home Assistant</li>
+<li>Benutzer und Passwort: ein Home-Assistant-Benutzer, den du für das Rad anlegst</li>
+<li>Name des Rades in Home Assistant, und „Automatisch in Home Assistant anmelden“ eingeschaltet lassen</li>
+</ul>
+<p>Danach erscheint in Home Assistant ein Gerät mit Akku, Leistung, Kilometerstand, Energie, letzter Fahrt, Firmware-Update und dem Ereignis „Fahrt beendet“. Fahrten, die noch nicht gesendet sind, schickt das Gateway nach, sobald es wieder zu Hause ist. Vorlagen liegen im Ordner <code>homeassistant/</code>.</p>
+<h3>Firmware-Update</h3>
+<p><strong>Von GitHub:</strong> Heim-WLAN eintragen, auf der Seite „Verbindung“ das GitHub-Projekt <code>amlif/m400-can-gateway</code> eintragen und „Nach Update suchen“ tippen. Gibt es eine neuere Version, zeigt die Seite, was neu ist, und du tippst „Jetzt installieren“. Das Gateway lädt die Datei verschlüsselt, prüft ihre Prüfsumme und installiert nur, wenn alles stimmt. Nur im Stand.</p>
+<p><strong>Von Hand:</strong> Unter „Datei von Hand aufspielen“ die Datei <code>bafang-gateway-4mb-update.bin</code> wählen (beim 16-MB-Board <code>bafang-gateway-16mb-update.bin</code>) und „Aufspielen“ tippen.</p>
+<p>In beiden Fällen startet das Gateway neu, deine Einstellungen bleiben erhalten. Läuft die neue Firmware nicht mindestens 10 Sekunden sauber, springt das Gateway beim nächsten Start von selbst auf die alte Version zurück. Deshalb nach einem Update das Rad nicht sofort ausschalten.</p>
+<div class="info"><strong>Für ein GitHub-Release:</strong> Releases baut GitHub selbst, sobald ein Versions-Tag wie <code>v3.1.1</code> angelegt wird. Die Update-Dateien heißen <code>bafang-gateway-4mb-update.bin</code> und <code>bafang-gateway-16mb-update.bin</code>; jedes Gateway lädt nur die für seinen Speicher. GitHub legt die Prüfsumme selbst an.</div>
+<div class="warn">Wer das Gerätepasswort kennt, kann den Modus umstellen und Firmware aufspielen. Gib es nicht weiter und wähl ein eigenes, langes Passwort. Ohne Passwort sind Updates gesperrt.</div>
+
+<h2>9. Gehäuse drucken</h2>
+<ol>
+<li>Installiere <strong>OpenSCAD</strong> von openscad.org.</li>
+<li>Fertig zum Drucken liegt schon <code>enclosure/gehaeuse_druck.stl</code> im Projekt, für einen 60 Millimeter langen ESP und 3 Millimeter dicke Kabel. Bilder zum Ansehen liegen daneben. Wenn deine Teile andere Maße haben, geht es so weiter:</li>
+<li>Öffne <code>enclosure/bafang_gateway_gehaeuse.scad</code>.</li>
+<li>Miss deine Teile nach: ESP-Platine, CAN-Module, Wandler, Kabeldicke. Trag die Werte oben in der Datei ein. Rechts im Fenster „Customizer“ geht das auch mit Feldern.</li>
+<li>Drück F6 zum Berechnen. Unten im Fenster steht die Außengröße, mit einem 60 Millimeter langen ESP etwa 97 mal 37 mal 24 Millimeter. Der Deckel greift außen über und ist deshalb etwa 3 Millimeter länger und breiter.</li>
+<li>Exportiere als STL mit F7.</li>
+<li>Druck in PETG oder ASA: Düse 0,4 Millimeter, Schicht 0,2, 4 Wände, 25 Prozent Füllung, ohne Stützen. Unterteil und Deckel liegen schon richtig auf dem Druckbett, beide mit der glatten Außenseite nach unten.</li>
+</ol>
+
+<h2>10. Einbauen</h2>
+<ol>
+<li>Wenn alles gelötet und getestet ist: Platinen mit Platinenschutzlack einsprühen. Vorher die USB-Buchsen und das silberne Funkmodul mit Klebeband abdecken. Gut trocknen lassen.</li>
+<li>Die beiden CAN-Module stehen hochkant an den Seitenwänden, gleich hinter den Kabelschlitzen: links das Modul für den Motor, rechts das für das Display, jeweils mit der Rückseite an der Wand, zwischen zwei kleinen Anschlägen, mit dünnem doppelseitigem Klebeband.</li>
+<li>Der Wandler steht direkt dahinter hochkant quer, die lange Kante unten. Spule und Kondensatoren zeigen nach vorn in die Lücke zwischen den CAN-Modulen. Hinten stützt ihn ein Steg, ein Tropfen Heißkleber am Boden hält ihn fest.</li>
+<li>Den ESP mit etwa 2 Millimeter dickem Schaumklebeband dahinter auf den Boden kleben, USB-Buchsen zum Wandler, Antenne ans freie Ende.</li>
+<li>Beide Kabel kommen auf derselben Stirnseite herein. Leg sie in die zwei Schlitze. Ein kleiner Kabelbinder durch den Tunnel im Steg dahinter hält beide Kabel zusammen fest, das ist die Zugentlastung.</li>
+<li>Leg die 1,5 Millimeter dicke Silikonschnur ringsum in die Rille am Rand, die Enden stumpf aneinander. Einen Tropfen Silikon um die Kabel in den Schlitzen.</li>
+<li>Deckel drauf, sein Rand greift außen über das Unterteil. Die 4 Senkkopfschrauben über Kreuz anziehen, bis der Deckel ringsum aufliegt und die Köpfe bündig sind, nicht fester.</li>
+<li>Mit zwei großen Kabelbindern (bis 4,8 Millimeter breit) am Rahmen festmachen, zum Beispiel unter dem Oberrohr. Jeder Kabelbinder läuft einmal um Gehäuse und Rahmenrohr herum. Am Deckel und am Boden sind an den Außenkanten links und rechts je zwei schräge Kerben, darin liegen die Kabelbinder und können nicht verrutschen. Ein Streifen Gummi zwischen Gehäuse und Rahmen schützt den Lack. Am besten so, dass die Kabel unten aus dem Gehäuse kommen. Im Kabel eine kleine Schlaufe nach unten lassen, dann tropft Wasser ab, bevor es die Einführung erreicht.</li>
+<li>Einen Taster oder Reedkontakt, falls du einen nimmst, so anbringen, dass du ihn gut erreichst. Das Kabel läuft mit durch den Kabelschlitz.</li>
+<li>Für ein gutes WLAN das Gehäuse nicht unter einer Metallabdeckung verstecken. Das freie Ende ohne Kabel ist das Ende mit der Antenne des ESP. Es sollte nicht direkt am Metallrahmen liegen.</li>
+</ol>
+
+<h2>11. Wenn etwas nicht klappt</h2>
+<ul>
+<li><strong>Display geht nicht an:</strong> Sind P+, PL und GND richtig durchgeschleift? Stimmt der Abschlusswiderstand?</li>
+<li><strong>Display läuft, aber der Motor wird nicht erkannt</strong> (rot blinkend, „Lesen fehlgeschlagen“ im Protokoll): Oft sind Motor- und Displayseite vertauscht. Auf der Seite Diagnose einen CAN-Mitschnitt machen: Kommen die Nachrichten des Motors auf der Displayseite an, die CAN-Paare von T0 und T1 tauschen.</li>
+<li><strong>Rot blinkend:</strong> Sind die Motorseite und das CAN-Modul 0 richtig verbunden? Sind CTX und CRX vertauscht?</li>
+<li><strong>„Error-Passive“ auf der Seite Diagnose:</strong> Meistens ist der Abschlusswiderstand falsch oder CAN_H und CAN_L sind vertauscht.</li>
+<li><strong>Werte werden nicht übernommen</strong> (Lampe rot, Hinweis auf der Seite): Das Rad muss stillstehen. Auf der Seite Diagnose im Protokoll nachsehen. „Motor lehnt den Datensatz ab“ oder „Gegenprobe abweichend“ heißt: Der Motor nimmt diese Kombination nicht an. Dann einen Mitschnitt machen und an eine Fehlermeldung auf GitHub hängen.</li>
+<li><strong>Geschwindigkeit im Display falsch:</strong> Stimmt das Rad auf der Seite „Rad &amp; Tempo“? Auf der Seite Diagnose die Umrechnung prüfen: bei Original genau 1, bei Schnell echter Umfang geteilt durch eingetragenen Umfang, also etwa 1,4 bei 35 km/h.</li>
+<li><strong>WLAN ist weg:</strong> Rad aus- und wieder einschalten, dann ist es wieder da. Oder Taster 3 Sekunden halten. </li>
+<li><strong>Gerätepasswort vergessen:</strong> Gateway vom Rad abziehen, Laptop per USB anstecken, im Seriellen Monitor <code>x</code> eingeben. Das Passwort ist dann gelöscht und das WLAN offen, du legst ein neues fest. Übers Funknetz geht das absichtlich nicht.</li>
+<li><strong>Update findet nichts:</strong> Ist das Heim-WLAN verbunden (Seite „Verbindung“)? Ist das GitHub-Projekt richtig geschrieben und hat es ein Release mit der Datei <code>bafang-gateway-4mb-update.bin</code> oder <code>bafang-gateway-16mb-update.bin</code>?</li>
+<li><strong>Nach einem Neustart sind alle Einstellungen weg:</strong> Das Board hat noch eine fremde Speicheraufteilung, zum Beispiel von ESPHome. Einmal das Komplettabbild per USB aufspielen, siehe Kapitel 6. Ein Update über ESPHome selbst darf nie auf das Gateway gespielt werden.</li>
+<li><strong>Fahrten kommen nicht in Home Assistant an:</strong> Auf der Seite „Verbindung“ den Status von Home Assistant ansehen. „Anmeldung abgelehnt“ heißt: Benutzer oder Passwort falsch. Auf der Seite „Fahrten“ steht, wie viele noch nicht gesendet sind.</li>
+<li><strong>Notfall unterwegs:</strong> Gateway abziehen und Motorkabel direkt ins Display stecken. Dann gilt, was zuletzt im Motor eingetragen war.</li>
+</ul>
+
+<h2>12. Befehle im Seriellen Monitor</h2>
+<ul>
+<li><code>s</code>: Status anzeigen</li>
+<li><code>d</code>: alle Nachrichten mitschreiben, nochmal <code>d</code> schaltet es aus</li>
+<li><code>r</code>: Grenze, Zollgröße und Umfang im Motor neu auslesen</li>
+<li><code>w</code>: WLAN einschalten</li>
+<li><code>x</code>: Gerätepasswort löschen</li>
+</ul>
+
+<h2>13. Haftungsausschluss</h2>
+<div class="warn">
+<p><strong>Nutzung auf eigene Gefahr.</strong> Dieses Projekt ist ein privates Bastelprojekt und wird so bereitgestellt, wie es ist. Nachbau, Einbau und Nutzung von Hardware, Firmware und Anleitung erfolgen ausschließlich auf eigene Gefahr und eigene Verantwortung.</p>
+<ul>
+<li><strong>Keine Garantie, keine Gewährleistung:</strong> weder für die Funktion noch für die Richtigkeit oder Vollständigkeit dieser Anleitung, die Fehlerfreiheit der Firmware oder die Eignung für einen bestimmten Zweck oder ein bestimmtes Rad.</li>
+<li><strong>Keine Haftung:</strong> Soweit gesetzlich zulässig, haften die Autoren nicht für Schäden jeder Art, insbesondere an Motor, Steuerung, Akku, Display oder Fahrrad, für Unfälle, Verletzungen und Sachschäden, für Bußgelder, für den Verlust von Hersteller-Garantie oder Versicherungsschutz und für Folgeschäden.</li>
+<li><strong>Elektrik:</strong> Arbeiten am Akku und an der Fahrrad-Elektrik können Kurzschlüsse, Brände und Verletzungen verursachen. Arbeite nur mit ausgeschaltetem Akku und nur, wenn du weißt, was du tust.</li>
+<li><strong>Straßenverkehr:</strong> Ein Pedelec darf in Deutschland und vielen anderen Ländern nur bis 25 km/h unterstützen. Der Modus Schnell ist ausschließlich für Privatgelände gedacht. Für die Einhaltung der Gesetze bist allein du verantwortlich.</li>
+<li><strong>Kein Herstellerbezug:</strong> Bafang ist eine Marke ihres Inhabers. Dieses Projekt steht in keiner Verbindung zu Bafang und wird von Bafang weder unterstützt noch geprüft.</li>
+</ul>
+<p>Zusätzlich gilt die MIT-Lizenz in der Datei <code>LICENSE</code>, die ebenfalls jede Gewährleistung und Haftung ausschließt.</p>
+</div>
+
+</body>
+</html>

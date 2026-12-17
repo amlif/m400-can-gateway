@@ -1,0 +1,38 @@
+blueprint:
+  name: Bafang-Gateway – Hitzeschutz
+  description: >
+    Meldet, wenn das Gateway wegen Motortemperatur auf Original zurückgeschaltet hat.
+    Notifies when the gateway switched back to Original because of motor temperature.
+  domain: automation
+  source_url: https://github.com/amlif/m400-can-gateway/blob/main/homeassistant/blueprints/heat_protection_notify.yaml
+  input:
+    ride_event:
+      name: Fahrt-Ereignis / Ride event
+      selector:
+        entity:
+          filter:
+            - domain: event
+              integration: mqtt
+    notify_device:
+      name: Handy / Phone
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+
+mode: single
+trigger:
+  - trigger: state
+    entity_id: !input ride_event
+    not_to:
+      - unavailable
+      - unknown
+condition:
+  - condition: template
+    value_template: "{{ trigger.to_state.attributes.event_type == 'heat_protection' }}"
+action:
+  - domain: mobile_app
+    type: notify
+    device_id: !input notify_device
+    title: "🔥 Motor heiß / Motor hot"
+    message: "Modus auf Original zurückgeschaltet. / Switched back to Original."

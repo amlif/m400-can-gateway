@@ -1,0 +1,70 @@
+blueprint:
+  name: Bafang-Gateway – Fahrtbericht
+  description: >
+    Schickt nach jeder Fahrt eine kurze Zusammenfassung aufs Handy.
+    Sends a short summary to your phone after every ride.
+  domain: automation
+  source_url: https://github.com/amlif/m400-can-gateway/blob/main/homeassistant/blueprints/ride_finished_notify.yaml
+  input:
+    ride_event:
+      name: Fahrt-Ereignis / Ride event
+      description: event.bafang_xxxxxx_ride
+      selector:
+        entity:
+          filter:
+            - domain: event
+              integration: mqtt
+    notify_device:
+      name: Handy / Phone
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+    min_km:
+      name: Mindeststrecke / Minimum distance
+      default: 1
+      selector:
+        number:
+          min: 0
+          max: 50
+          step: 0.5
+          unit_of_measurement: km
+    include_demo:
+      name: Testfahrten melden / Report test rides
+      default: false
+      selector:
+        boolean: {}
+
+mode: queued
+max: 5
+
+trigger:
+  - trigger: state
+    entity_id: !input ride_event
+    not_to:
+      - unavailable
+      - unknown
+
+variables:
+  min_km: !input min_km
+  include_demo: !input include_demo
+  r: "{{ trigger.to_state.attributes }}"
+
+condition:
+  - condition: template
+    value_template: >
+      {{ r.event_type == 'ride_finished'
+         and (r.distance_km | float(0)) >= (min_km | float(0))
+         and (include_demo or not r.demo) }}
+
+action:
+  - domain: mobile_app
+    type: notify
+    device_id: !input notify_device
+    title: "🚲 {{ r.distance_km }} km{{ ' (Test)' if r.demo else '' }}"
+    message: >-
+      {{ r.duration_min | round(0) | int }} min
+      {%- if r.avg_speed_kmh is not none %} · Ø {{ r.avg_speed_kmh }} km/h{% endif %}
+      · {{ r.energy_wh | round(0) | int }} Wh
+      {%- if r.wh_per_km is not none %} ({{ r.wh_per_km }} Wh/km){% endif %}
+      {%- if r.battery_start %} · Akku {{ r.battery_start }} → {{ r.battery_end }} %{% endif %}

@@ -1,0 +1,1427 @@
+[
+[
+"verbinde …",
+"connecting …",
+"подключение …"
+],
+[
+"Anmelden",
+"Sign in",
+"Войти"
+],
+[
+"Gerätepasswort des Gateways eingeben.",
+"Enter the gateway's device password.",
+"Введите пароль устройства."
+],
+[
+"Passwort",
+"Password",
+"Пароль"
+],
+[
+"Fahren",
+"Ride",
+"Езда"
+],
+[
+"Fahrten",
+"Rides",
+"Поездки"
+],
+[
+"Rad & Tempo",
+"Wheel & speed",
+"Колесо и скорость"
+],
+[
+"Verbindung",
+"Connection",
+"Связь"
+],
+[
+"Diagnose",
+"Diagnostics",
+"Диагностика"
+],
+[
+"Einrichtung",
+"Setup",
+"Настройка"
+],
+[
+"Drei Schritte, danach ist das Gateway fertig.",
+"Three steps and the gateway is ready.",
+"Три шага — и шлюз готов."
+],
+[
+"1. Gerätepasswort festlegen",
+"1. Set device password",
+"1. Задать пароль устройства"
+],
+[
+"offen",
+"open",
+"не сделано"
+],
+[
+"2. Rad übernehmen",
+"2. Set up wheel",
+"2. Настроить колесо"
+],
+[
+"3. Wunschgeschwindigkeit",
+"3. Target speed",
+"3. Желаемая скорость"
+],
+[
+"km/h, echte Geschwindigkeit",
+"km/h, real speed",
+"км/ч, реальная скорость"
+],
+[
+"Original",
+"Original",
+"Оригинал"
+],
+[
+"Schnell",
+"Fast",
+"Быстро"
+],
+[
+"Akku",
+"Battery",
+"Аккумулятор"
+],
+[
+"Leistung",
+"Power",
+"Мощность"
+],
+[
+"Trittfrequenz",
+"Cadence",
+"Каденс"
+],
+[
+"Motortemperatur",
+"Motor temperature",
+"Температура мотора"
+],
+[
+"Tagesstrecke",
+"Trip",
+"Пробег за день"
+],
+[
+"Reichweite Display",
+"Range (display)",
+"Запас хода (дисплей)"
+],
+[
+"Reichweite gelernt",
+"Range (learned)",
+"Запас хода (расчёт)"
+],
+[
+"Diese Fahrt",
+"This ride",
+"Эта поездка"
+],
+[
+"Hitzeschutz: Der Motor war zu heiß, Schnell ist bis zum nächsten Einschalten gesperrt.",
+"Heat protection: the motor got too hot, Fast is locked until the next power-on.",
+"Защита от перегрева: мотор перегрелся, режим «Быстро» заблокирован до следующего включения."
+],
+[
+"Fahrtenbuch",
+"Ride log",
+"Журнал поездок"
+],
+[
+"Kilometer gesamt",
+"Total distance",
+"Всего км"
+],
+[
+"Energie gesamt",
+"Total energy",
+"Всего энергии"
+],
+[
+"Verbrauch gelernt",
+"Learned consumption",
+"Расход (расчёт)"
+],
+[
+"Noch nicht gesendet",
+"Not yet sent",
+"Ещё не отправлено"
+],
+[
+"Speicher Messpunkte",
+"Data point storage",
+"Память точек"
+],
+[
+"Gespeichert wird beim Anhalten und alle 30 Sekunden, nichts geht verloren, wenn sich das Rad abschaltet. Im Modus Schnell werden nur Summen gespeichert: keine Messpunkte, kein Tempo.",
+"Data is saved when you stop and every 30 seconds, so nothing is lost when the bike switches off. In Fast mode only totals are stored: no data points, no speed.",
+"Данные сохраняются при остановке и каждые 30 секунд, ничего не теряется при выключении велосипеда. В режиме «Быстро» сохраняются только суммы: без точек и без скорости."
+],
+[
+"Testfahrt (2 min, ohne Motor)",
+"Test ride (2 min, no motor)",
+"Тестовая поездка (2 мин, без мотора)"
+],
+[
+"Alle neu senden",
+"Send all again",
+"Отправить всё заново"
+],
+[
+"Letzte Fahrten",
+"Recent rides",
+"Последние поездки"
+],
+[
+"Noch keine Fahrten.",
+"No rides yet.",
+"Поездок пока нет."
+],
+[
+"1. Rad",
+"1. Wheel",
+"1. Колесо"
+],
+[
+"Die Originalwerte deines Motors. Sie gelten im Modus Original, und aus ihnen rechnet das Gateway die echte Geschwindigkeit fürs Display.",
+"Your motor's original values. They apply in Original mode, and the gateway uses them to compute the real speed for the display.",
+"Заводские значения вашего мотора. Они действуют в режиме «Оригинал», по ним шлюз рассчитывает реальную скорость для дисплея."
+],
+[
+"Werte aus dem Motor lesen",
+"Read values from motor",
+"Прочитать из мотора"
+],
+[
+"Zollgröße",
+"Wheel size (inch)",
+"Размер колеса (дюймы)"
+],
+[
+"Echter Radumfang (mm)",
+"Real wheel circumference (mm)",
+"Реальная окружность колеса (мм)"
+],
+[
+"Genau messen: Rad mit Fahrer eine Umdrehung abrollen, Strecke messen.",
+"Measure exactly: roll the wheel one turn with the rider on, measure the distance.",
+"Измерьте точно: прокатите колесо на один оборот с велосипедистом и измерьте путь."
+],
+[
+"Originalgrenze (km/h)",
+"Original limit (km/h)",
+"Заводской предел (км/ч)"
+],
+[
+"Rad speichern",
+"Save wheel",
+"Сохранить колесо"
+],
+[
+"2. Schnell-Modus",
+"2. Fast mode",
+"2. Режим «Быстро»"
+],
+[
+"Wunschgeschwindigkeit (km/h)",
+"Target speed (km/h)",
+"Желаемая скорость (км/ч)"
+],
+[
+"Der Motor bekommt dafür ein kleineres Rad eingetragen und hilft dadurch länger mit. Die Schiebehilfe läuft dann etwas schneller.",
+"For this the motor gets a smaller wheel configured and therefore assists longer. Walk assist then runs a little faster.",
+"Для этого в мотор записывается меньшее колесо, и он помогает дольше. Помощь при ведении станет немного быстрее."
+],
+[
+"Schnell-Modus speichern",
+"Save Fast mode",
+"Сохранить режим «Быстро»"
+],
+[
+"Bedienung",
+"Controls",
+"Управление"
+],
+[
+"Umschalten mit",
+"Switch with",
+"Переключать"
+],
+[
+"nur dieser Seite",
+"this page only",
+"только этой страницей"
+],
+[
+"dieser Seite und Taster an GPIO 2",
+"this page and push button on GPIO 2",
+"этой страницей и кнопкой на GPIO 2"
+],
+[
+"Kippschalter an GPIO 2",
+"toggle switch on GPIO 2",
+"тумблером на GPIO 2"
+],
+[
+"Taster: kurz drücken wechselt, 3 s halten schaltet das WLAN ein. Kippschalter: geschlossen = Schnell, die Seite zeigt dann nur an.",
+"Push button: a short press switches, holding 3 s turns on Wi-Fi. Toggle switch: closed = Fast, the page then only displays.",
+"Кнопка: короткое нажатие переключает, удержание 3 с включает Wi‑Fi. Тумблер: замкнут = «Быстро», страница тогда только показывает."
+],
+[
+"Beim Einschalten immer Original",
+"Always Original at power-on",
+"При включении всегда «Оригинал»"
+],
+[
+"LED-Helligkeit",
+"LED brightness",
+"Яркость светодиода"
+],
+[
+"Erweitert",
+"Advanced",
+"Дополнительно"
+],
+[
+"Tagesstrecke und Reichweite mit umrechnen",
+"Also convert trip and range",
+"Пересчитывать пробег и запас хода"
+],
+[
+"Empfohlen. Nur ausschalten, wenn das Display diese Werte selbst richtig berechnet.",
+"Recommended. Only turn off if the display computes these values correctly by itself.",
+"Рекомендуется. Отключайте, только если дисплей сам правильно считает эти значения."
+],
+[
+"Speichern",
+"Save",
+"Сохранить"
+],
+[
+"Fahrtenbuch und Zubehör",
+"Ride log and accessories",
+"Журнал поездок и аксессуары"
+],
+[
+"Fahrten aufzeichnen",
+"Record rides",
+"Записывать поездки"
+],
+[
+"Strecke, Zeit, Energie, Akku und Temperaturen. Im Modus Schnell nur die Summen.",
+"Distance, time, energy, battery and temperatures. In Fast mode only the totals.",
+"Путь, время, энергия, аккумулятор и температуры. В режиме «Быстро» только суммы."
+],
+[
+"Hitzeschutz ab Motortemperatur (°C)",
+"Heat protection from motor temperature (°C)",
+"Защита от перегрева с температуры мотора (°C)"
+],
+[
+"0 = aus. Ist der Motor im Modus Schnell 30 Sekunden heißer, schaltet das Gateway beim nächsten Halt auf Original, bis zum nächsten Einschalten.",
+"0 = off. If the motor is hotter than this for 30 seconds in Fast mode, the gateway switches to Original at the next stop, until the next power-on.",
+"0 = выкл. Если мотор в режиме «Быстро» 30 секунд горячее, шлюз при следующей остановке включит «Оригинал» до следующего включения."
+],
+[
+"Zubehör an freien Pins",
+"Accessories on free pins",
+"Аксессуары на свободных пинах"
+],
+[
+"GPS-Empfänger, Datenleitung an GPIO",
+"GPS receiver, data line on GPIO",
+"GPS‑приёмник, линия данных на GPIO"
+],
+[
+"-1 = keiner. Erlaubt: 0, 1, 3, 18 bis 23. Ein GPS-Modul mit 9600 Baud (zum Beispiel NEO-6M) liefert die Strecke für die Karte, nur im Modus Original. Ohne Modul kann das Handy mit der Home-Assistant-App die Strecke liefern.",
+"-1 = none. Allowed: 0, 1, 3, 18 to 23. A 9600 baud GPS module (e.g. NEO-6M) provides the track for the map, in Original mode only. Without a module, the phone with the Home Assistant app can provide the track.",
+"-1 = нет. Допустимо: 0, 1, 3, 18–23. GPS‑модуль на 9600 бод (например NEO‑6M) даёт трек для карты, только в режиме «Оригинал». Без модуля трек может дать телефон с приложением Home Assistant."
+],
+[
+"Nachlauf-Ausgang an GPIO",
+"Power-hold output on GPIO",
+"Выход удержания питания на GPIO"
+],
+[
+"Nachlauf höchstens (Sekunden)",
+"Power hold at most (seconds)",
+"Удержание питания не дольше (секунд)"
+],
+[
+"-1 = keiner. Für eine Selbsthalte-Schaltung: hält das Gateway nach dem Ausschalten des Rades kurz am Strom, bis die Fahrt gesendet ist. Änderungen an Pins gelten nach einem Neustart.",
+"-1 = none. For a self-holding circuit: keeps the gateway powered briefly after the bike is switched off, until the ride is sent. Pin changes apply after a restart.",
+"-1 = нет. Для схемы самоподхвата: держит шлюз под питанием после выключения велосипеда, пока поездка не отправлена. Изменения пинов действуют после перезапуска."
+],
+[
+"Gerätepasswort",
+"Device password",
+"Пароль устройства"
+],
+[
+"Schützt das WLAN des Gateways und diese Seite.",
+"Protects the gateway's Wi-Fi and this page.",
+"Защищает Wi‑Fi шлюза и эту страницу."
+],
+[
+"Neues Passwort",
+"New password",
+"Новый пароль"
+],
+[
+"Wiederholen",
+"Repeat",
+"Повторите"
+],
+[
+"Passwort speichern",
+"Save password",
+"Сохранить пароль"
+],
+[
+"Heim-WLAN",
+"Home Wi-Fi",
+"Домашний Wi‑Fi"
+],
+[
+"WLAN-Name",
+"Wi-Fi name",
+"Имя сети Wi‑Fi"
+],
+[
+"WLAN-Passwort",
+"Wi-Fi password",
+"Пароль Wi‑Fi"
+],
+[
+"Entfernen",
+"Remove",
+"Удалить"
+],
+[
+"Das Gateway meldet sich selbst in Home Assistant an: Gerät mit Akku, Leistung, Kilometerstand, Energie, letzter Fahrt, Firmware-Update und dem Ereignis „Fahrt beendet“. Braucht das Heim-WLAN und einen MQTT-Server (zum Beispiel das Mosquitto-Add-on).",
+"The gateway registers itself in Home Assistant: a device with battery, power, odometer, energy, last ride, firmware update and the event “ride finished”. Needs home Wi-Fi and an MQTT server (for example the Mosquitto add-on).",
+"Шлюз сам регистрируется в Home Assistant: устройство с аккумулятором, мощностью, пробегом, энергией, последней поездкой, обновлением прошивки и событием «поездка завершена». Нужны домашний Wi‑Fi и MQTT‑сервер (например дополнение Mosquitto)."
+],
+[
+"MQTT einschalten",
+"Enable MQTT",
+"Включить MQTT"
+],
+[
+"Server (IP oder Name)",
+"Server (IP or name)",
+"Сервер (IP или имя)"
+],
+[
+"Benutzer",
+"User",
+"Пользователь"
+],
+[
+"Name des Rades in Home Assistant",
+"Bike name in Home Assistant",
+"Имя велосипеда в Home Assistant"
+],
+[
+"Automatisch in Home Assistant anmelden (Discovery)",
+"Register automatically in Home Assistant (discovery)",
+"Автоматически регистрироваться в Home Assistant (discovery)"
+],
+[
+"Namen der Werte",
+"Entity names",
+"Названия значений"
+],
+[
+"Basis-Topic",
+"Base topic",
+"Базовый топик"
+],
+[
+"Installiert: Version",
+"Installed: version",
+"Установлено: версия"
+],
+[
+"GitHub-Projekt",
+"GitHub project",
+"Проект на GitHub"
+],
+[
+"Projekt speichern",
+"Save project",
+"Сохранить проект"
+],
+[
+"Nach Update suchen",
+"Check for update",
+"Проверить обновления"
+],
+[
+"Jetzt installieren",
+"Install now",
+"Установить"
+],
+[
+"Datei von Hand aufspielen",
+"Upload file manually",
+"Загрузить файл вручную"
+],
+[
+"Firmware-Datei (.bin), nur im Stand",
+"Firmware file (.bin), only when stopped",
+"Файл прошивки (.bin), только на стоянке"
+],
+[
+"Aufspielen",
+"Upload",
+"Загрузить"
+],
+[
+"WLAN des Gateways",
+"Gateway Wi-Fi",
+"Wi‑Fi шлюза"
+],
+[
+"Einschalten",
+"Turn on",
+"Включение"
+],
+[
+"bei jedem Einschalten des Rades",
+"every time the bike is switched on",
+"при каждом включении велосипеда"
+],
+[
+"nur mit Taster oder Schaltermuster",
+"only with button or switch pattern",
+"только кнопкой или комбинацией тумблера"
+],
+[
+"Solange nur diese Seite umschaltet oder die Einrichtung fehlt, geht das WLAN immer beim Einschalten an.",
+"As long as only this page switches modes or setup is incomplete, Wi-Fi always turns on at power-on.",
+"Пока режим переключается только этой страницей или настройка не завершена, Wi‑Fi всегда включается при старте."
+],
+[
+"Ausschalten nach Minuten ohne Benutzung",
+"Turn off after minutes without use",
+"Выключать через минут без использования"
+],
+[
+"0 = dauerhaft an. Sonst geht nach dieser Zeit das WLAN des Gateways aus. Das Heim-WLAN bleibt verbunden, solange du zu Hause bist, und nach einer Fahrt sucht das Gateway alle 2 Minuten danach, um sie zu senden.",
+"0 = always on. Otherwise the gateway's own Wi-Fi turns off after this time. Home Wi-Fi stays connected while you are at home, and after a ride the gateway looks for it every 2 minutes to send the ride.",
+"0 = всегда включено. Иначе через это время Wi‑Fi шлюза выключается. Домашний Wi‑Fi остаётся подключённым, пока вы дома, а после поездки шлюз ищет его каждые 2 минуты, чтобы отправить данные."
+],
+[
+"WLAN jetzt aus",
+"Wi-Fi off now",
+"Выключить Wi‑Fi"
+],
+[
+"Motor-Datensatz",
+"Motor record",
+"Данные мотора"
+],
+[
+"Jetzt im Motor",
+"Currently in motor",
+"Сейчас в моторе"
+],
+[
+"Original (gespeichert)",
+"Original (saved)",
+"Оригинал (сохранено)"
+],
+[
+"Schnell (berechnet)",
+"Fast (calculated)",
+"Быстро (рассчитано)"
+],
+[
+"Umrechnung fürs Display",
+"Display conversion",
+"Пересчёт для дисплея"
+],
+[
+"Tempo laut Motor",
+"Speed reported by motor",
+"Скорость по мотору"
+],
+[
+"Schreibvorgänge",
+"Writes",
+"Записи"
+],
+[
+"Motor neu lesen",
+"Read motor again",
+"Перечитать мотор"
+],
+[
+"Spannung",
+"Voltage",
+"Напряжение"
+],
+[
+"Strom",
+"Current",
+"Ток"
+],
+[
+"Drehmoment-Wert",
+"Torque value",
+"Значение момента"
+],
+[
+"Controller",
+"Controller",
+"Контроллер"
+],
+[
+"Nachrichten Motor → Display",
+"Messages motor → display",
+"Сообщения мотор → дисплей"
+],
+[
+"Nachrichten Display → Motor",
+"Messages display → motor",
+"Сообщения дисплей → мотор"
+],
+[
+"Verworfen",
+"Dropped",
+"Отброшено"
+],
+[
+"Laufzeit",
+"Uptime",
+"Время работы"
+],
+[
+"Geräte im Gateway-WLAN",
+"Devices on gateway Wi-Fi",
+"Устройств в Wi‑Fi шлюза"
+],
+[
+"Schreibvorgänge gesamt",
+"Total writes",
+"Всего записей"
+],
+[
+"Einstellungsspeicher",
+"Settings storage",
+"Память настроек"
+],
+[
+"Uhrzeit",
+"Clock",
+"Время"
+],
+[
+"CAN-Mitschnitt",
+"CAN capture",
+"Запись CAN"
+],
+[
+"Speichert die letzten 400 Nachrichten, für Fehlersuche.",
+"Stores the last 400 messages, for troubleshooting.",
+"Хранит последние 400 сообщений для поиска ошибок."
+],
+[
+"Mitschnitt starten",
+"Start capture",
+"Начать запись"
+],
+[
+"Mitschnitt stoppen",
+"Stop capture",
+"Остановить запись"
+],
+[
+"Herunterladen (",
+"Download (",
+"Скачать ("
+],
+[
+"Protokoll",
+"Log",
+"Журнал"
+],
+[
+"Gerät",
+"Device",
+"Устройство"
+],
+[
+"Neustart",
+"Restart",
+"Перезапуск"
+],
+[
+"Werkseinstellungen",
+"Factory reset",
+"Сброс настроек"
+],
+[
+"Werkseinstellungen löschen alle Einstellungen und das Gerätepasswort. Die Werte im Motor bleiben, wie sie gerade sind: vorher auf Original schalten.",
+"A factory reset deletes all settings and the device password. The values in the motor stay as they are: switch to Original first.",
+"Сброс удаляет все настройки и пароль устройства. Значения в моторе остаются как есть: сначала переключитесь на «Оригинал»."
+],
+[
+"besitzer/projekt",
+"owner/project",
+"владелец/проект"
+],
+[
+"Bitte anmelden",
+"Please sign in",
+"Пожалуйста, войдите"
+],
+[
+"Fehler {0}",
+"Error {0}",
+"Ошибка {0}"
+],
+[
+"nicht angemeldet",
+"not signed in",
+"не выполнен вход"
+],
+[
+"keine Verbindung",
+"no connection",
+"нет связи"
+],
+[
+"Wunschgeschwindigkeit muss über {0} km/h liegen",
+"Target speed must be above {0} km/h",
+"Желаемая скорость должна быть выше {0} км/ч"
+],
+[
+"Höchstens 60 km/h",
+"At most 60 km/h",
+"Не более 60 км/ч"
+],
+[
+"Wunschgeschwindigkeit zu hoch",
+"Target speed too high",
+"Желаемая скорость слишком высока"
+],
+[
+"Keine passende Zollgröße in der Bafang-Tabelle",
+"No matching wheel size in the Bafang table",
+"Нет подходящего размера колеса в таблице Bafang"
+],
+[
+"Zuerst oben das Rad speichern.",
+"Save the wheel above first.",
+"Сначала сохраните колесо выше."
+],
+[
+"Wunschgeschwindigkeit eingeben.",
+"Enter target speed.",
+"Введите желаемую скорость."
+],
+[
+"Im Modus Schnell schreibt das Gateway: {0}. Der Motor unterstützt dann bis etwa {1} km/h. Das Display zeigt immer die echte Geschwindigkeit.",
+"In Fast mode the gateway writes: {0}. The motor then assists up to about {1} km/h. The display always shows the real speed.",
+"В режиме «Быстро» шлюз записывает: {0}. Мотор тогда помогает примерно до {1} км/ч. Дисплей всегда показывает реальную скорость."
+],
+[
+"Für {0} erlaubt der Motor {1} bis {2} mm. Genau messen: Rad mit Fahrer eine Umdrehung abrollen.",
+"For {0} the motor allows {1} to {2} mm. Measure exactly: roll the wheel one turn with the rider on.",
+"Для {0} мотор допускает от {1} до {2} мм. Измерьте точно: прокатите колесо на один оборот с велосипедистом."
+],
+[
+"bitte wählen",
+"please choose",
+"выберите"
+],
+[
+"gespeichert, leer lassen = unverändert",
+"saved, leave empty = unchanged",
+"сохранено, оставьте пустым — без изменений"
+],
+[
+"WLAN-Name: {0}.",
+"Wi-Fi name: {0}.",
+"Имя сети: {0}."
+],
+[
+"WLAN-Name: {0}, noch ohne Passwort.",
+"Wi-Fi name: {0}, no password yet.",
+"Имя сети: {0}, пароль ещё не задан."
+],
+[
+"Einstellungen nicht lesbar",
+"Settings not readable",
+"Не удалось прочитать настройки"
+],
+[
+"Suche …",
+"Checking …",
+"Поиск …"
+],
+[
+"Update verfügbar",
+"Update available",
+"Доступно обновление"
+],
+[
+"Lade …",
+"Downloading …",
+"Загрузка …"
+],
+[
+"Installiert",
+"Installed",
+"Установлено"
+],
+[
+"Fehler",
+"Error",
+"Ошибка"
+],
+[
+"verbunden · {0}",
+"connected · {0}",
+"подключено · {0}"
+],
+[
+"verbunden",
+"connected",
+"подключено"
+],
+[
+"erledigt",
+"done",
+"готово"
+],
+[
+"jetzt einrichten",
+"set up now",
+"настроить"
+],
+[
+"nicht eingerichtet",
+"not set up",
+"не настроено"
+],
+[
+"Motor hat nicht übernommen",
+"Motor did not accept",
+"Мотор не принял"
+],
+[
+"stellt um …",
+"switching …",
+"переключение …"
+],
+[
+"Motor verbunden",
+"Motor connected",
+"Мотор подключён"
+],
+[
+"kein Motor",
+"no motor",
+"нет мотора"
+],
+[
+"nicht eingestellt",
+"not set",
+"не задано"
+],
+[
+"Erst das Rad einrichten. Bis dahin schreibt das Gateway nichts in den Motor.",
+"Set up the wheel first. Until then the gateway writes nothing to the motor.",
+"Сначала настройте колесо. До этого шлюз ничего не записывает в мотор."
+],
+[
+"Der Modus wird mit dem Kippschalter gewählt.",
+"The mode is selected with the toggle switch.",
+"Режим выбирается тумблером."
+],
+[
+"Der Motor hat die Werte nicht übernommen. Details unter Diagnose. Modus erneut wählen versucht es noch einmal.",
+"The motor did not accept the values. Details under Diagnostics. Selecting the mode again retries.",
+"Мотор не принял значения. Подробности в «Диагностике». Повторный выбор режима попробует снова."
+],
+[
+"Wird umgestellt, sobald das Rad steht.",
+"Will switch as soon as the bike stops.",
+"Переключится, как только велосипед остановится."
+],
+[
+"Schnell: {0}.",
+"Fast: {0}.",
+"Быстро: {0}."
+],
+[
+"Umgestellt wird nur im Stand.",
+"Switching only happens when stopped.",
+"Переключение только на стоянке."
+],
+[
+"U/min",
+"rpm",
+"об/мин"
+],
+[
+"lernt noch",
+"still learning",
+"ещё учится"
+],
+[
+"Test",
+"Test",
+"Тест"
+],
+[
+"Status: {0}",
+"Status: {0}",
+"Статус: {0}"
+],
+[
+"Status: {0}. Gerät in Home Assistant: {1}",
+"Status: {0}. Device in Home Assistant: {1}",
+"Статус: {0}. Устройство в Home Assistant: {1}"
+],
+[
+"Themen: {0}",
+"Topics: {0}",
+"Топики: {0}"
+],
+[
+"Nicht verbunden. Das Gateway versucht es, solange sein WLAN an ist.",
+"Not connected. The gateway keeps trying while its Wi-Fi is on.",
+"Не подключено. Шлюз пытается, пока его Wi‑Fi включён."
+],
+[
+"unbekannt",
+"unknown",
+"неизвестно"
+],
+[
+"in Ordnung",
+"OK",
+"в порядке"
+],
+[
+"DEFEKT",
+"DEFECTIVE",
+"НЕИСПРАВНА"
+],
+[
+"gestellt",
+"set",
+"установлено"
+],
+[
+"Fix, {0} Satelliten",
+"Fix, {0} satellites",
+"Фикс, {0} спутников"
+],
+[
+"kein Fix",
+"no fix",
+"нет фикса"
+],
+[
+"aus",
+"off",
+"выкл"
+],
+[
+"getrennt",
+"disconnected",
+"отключено"
+],
+[
+"Anmeldung abgelehnt",
+"login rejected",
+"вход отклонён"
+],
+[
+"verbinde",
+"connecting",
+"подключение"
+],
+[
+"wartet auf Heim-WLAN",
+"waiting for home Wi-Fi",
+"ждёт домашний Wi‑Fi"
+],
+[
+"Server fehlt",
+"server missing",
+"не указан сервер"
+],
+[
+"Start fehlgeschlagen",
+"start failed",
+"ошибка запуска"
+],
+[
+"Original gewählt",
+"Original selected",
+"Выбран «Оригинал»"
+],
+[
+"Schnell gewählt. Nur abseits öffentlicher Straßen.",
+"Fast selected. Only off public roads.",
+"Выбран «Быстро». Только вне дорог общего пользования."
+],
+[
+"Lese Motor …",
+"Reading motor …",
+"Чтение мотора …"
+],
+[
+"Motor antwortet nicht. Ist das Rad eingeschaltet?",
+"Motor does not respond. Is the bike switched on?",
+"Мотор не отвечает. Велосипед включён?"
+],
+[
+"Im Motor steht eine Grenze von {0} km/h. Das sind nicht die Originalwerte: bitte erst mit dem Laptop zurückstellen.",
+"The motor has a limit of {0} km/h. These are not the original values: please restore them with a laptop first.",
+"В моторе записан предел {0} км/ч. Это не заводские значения: сначала верните их с ноутбука."
+],
+[
+"Gelesen: {0}. Nur speichern, wenn das die Originalwerte deines Rades sind und nicht schon geänderte.",
+"Read: {0}. Only save if these are your bike's original values and not already modified ones.",
+"Прочитано: {0}. Сохраняйте, только если это заводские значения, а не уже изменённые."
+],
+[
+"Rad gespeichert",
+"Wheel saved",
+"Колесо сохранено"
+],
+[
+"Schnell-Modus gespeichert",
+"Fast mode saved",
+"Режим «Быстро» сохранён"
+],
+[
+"Gespeichert",
+"Saved",
+"Сохранено"
+],
+[
+"Die Passwörter sind verschieden",
+"The passwords differ",
+"Пароли не совпадают"
+],
+[
+"Gespeichert. Das WLAN startet neu: mit dem neuen Passwort verbinden und anmelden.",
+"Saved. Wi-Fi restarts: connect and sign in with the new password.",
+"Сохранено. Wi‑Fi перезапускается: подключитесь и войдите с новым паролем."
+],
+[
+"Gespeichert. Das WLAN startet neu, bitte kurz warten.",
+"Saved. Wi-Fi restarts, please wait a moment.",
+"Сохранено. Wi‑Fi перезапускается, подождите немного."
+],
+[
+"Heim-WLAN entfernt",
+"Home Wi-Fi removed",
+"Домашний Wi‑Fi удалён"
+],
+[
+"Gespeichert. Pins gelten nach einem Neustart.",
+"Saved. Pins apply after a restart.",
+"Сохранено. Пины действуют после перезапуска."
+],
+[
+"Testfahrt läuft 2 Minuten, danach etwa 1 Minute warten",
+"Test ride runs 2 minutes, then wait about 1 minute",
+"Тестовая поездка идёт 2 минуты, затем подождите около минуты"
+],
+[
+"Alle gespeicherten Fahrten noch einmal an Home Assistant senden?",
+"Send all stored rides to Home Assistant again?",
+"Отправить все сохранённые поездки в Home Assistant заново?"
+],
+[
+"Wird gesendet, sobald MQTT verbunden ist",
+"Will be sent as soon as MQTT is connected",
+"Будет отправлено, как только MQTT подключится"
+],
+[
+"Uhrzeit unbekannt",
+"time unknown",
+"время неизвестно"
+],
+[
+"Schnell {0} %",
+"Fast {0} %",
+"Быстро {0} %"
+],
+[
+"Hitzeschutz",
+"Heat protection",
+"Перегрев"
+],
+[
+"nicht gesendet",
+"not sent",
+"не отправлено"
+],
+[
+"{0} min in Bewegung",
+"{0} min moving",
+"{0} мин в движении"
+],
+[
+"Akku {0} → {1} %",
+"Battery {0} → {1} %",
+"Аккумулятор {0} → {1} %"
+],
+[
+"Motor bis {0} °C",
+"Motor up to {0} °C",
+"Мотор до {0} °C"
+],
+[
+"Messpunkte als CSV",
+"Data points as CSV",
+"Точки в CSV"
+],
+[
+"Fahrten nicht lesbar",
+"Rides not readable",
+"Не удалось прочитать поездки"
+],
+[
+"WLAN geht aus",
+"Wi-Fi turning off",
+"Wi‑Fi выключается"
+],
+[
+"Update jetzt installieren? Das Gateway startet danach neu. Nur im Stand.",
+"Install update now? The gateway restarts afterwards. Only when stopped.",
+"Установить обновление? Шлюз затем перезапустится. Только на стоянке."
+],
+[
+"Gateway neu starten?",
+"Restart gateway?",
+"Перезапустить шлюз?"
+],
+[
+"Startet neu",
+"Restarting",
+"Перезапуск"
+],
+[
+"Wirklich alle Einstellungen und das Passwort löschen?",
+"Really delete all settings and the password?",
+"Действительно удалить все настройки и пароль?"
+],
+[
+"Zurückgesetzt, startet neu",
+"Reset, restarting",
+"Сброшено, перезапуск"
+],
+[
+"Bitte zuerst eine .bin-Datei wählen",
+"Please choose a .bin file first",
+"Сначала выберите файл .bin"
+],
+[
+"Fertig, das Gateway startet neu",
+"Done, the gateway restarts",
+"Готово, шлюз перезапускается"
+],
+[
+"Übertragung abgebrochen",
+"Transfer aborted",
+"Передача прервана"
+],
+[
+"Sprache",
+"Language",
+"Язык"
+],
+[
+"Port",
+"Port",
+"Порт"
+],
+[
+"Firmware",
+"Firmware",
+"Прошивка"
+],
+[
+"Abgebrochen: Rad faehrt",
+"Aborted: bike is moving",
+"Прервано: велосипед едет"
+],
+[
+"Antwort von GitHub zu gross",
+"Response from GitHub too large",
+"Ответ GitHub слишком большой"
+],
+[
+"Basis-Topic ohne Leerzeichen, # und +",
+"Base topic without spaces, # and +",
+"Базовый топик без пробелов, # и +"
+],
+[
+"Bitte den MQTT-Server eintragen",
+"Please enter the MQTT server",
+"Укажите MQTT‑сервер"
+],
+[
+"Bitte eine Zollgroesse waehlen",
+"Please choose a wheel size",
+"Выберите размер колеса"
+],
+[
+"Der Modus wird mit dem Kippschalter gewaehlt",
+"The mode is selected with the toggle switch",
+"Режим выбирается тумблером"
+],
+[
+"Download abgebrochen",
+"Download aborted",
+"Загрузка прервана"
+],
+[
+"Download nicht moeglich",
+"Download not possible",
+"Загрузка невозможна"
+],
+[
+"Erst das Geraetepasswort festlegen",
+"Set the device password first",
+"Сначала задайте пароль устройства"
+],
+[
+"Erst das GitHub-Projekt eintragen",
+"Enter the GitHub project first",
+"Сначала укажите проект GitHub"
+],
+[
+"Erst nach Updates suchen",
+"Check for updates first",
+"Сначала проверьте обновления"
+],
+[
+"Fahrt nicht gefunden",
+"Ride not found",
+"Поездка не найдена"
+],
+[
+"Firmware zu gross fuer den Speicher",
+"Firmware too large for the memory",
+"Прошивка слишком велика"
+],
+[
+"Firmware-Datei ungueltig",
+"Firmware file invalid",
+"Файл прошивки недействителен"
+],
+[
+"GPS und Nachlauf brauchen verschiedene Pins",
+"GPS and power hold need different pins",
+"GPS и удержание питания должны быть на разных пинах"
+],
+[
+"GPS-Pin: -1 (keiner) oder 0, 1, 3, 18 bis 23",
+"GPS pin: -1 (none) or 0, 1, 3, 18 to 23",
+"Пин GPS: -1 (нет) или 0, 1, 3, 18–23"
+],
+[
+"GitHub nicht erreichbar",
+"GitHub not reachable",
+"GitHub недоступен"
+],
+[
+"GitHub-Projekt bitte als besitzer/projekt angeben",
+"Enter the GitHub project as owner/project",
+"Укажите проект GitHub как владелец/проект"
+],
+[
+"Hitzeschutz: 0 (aus) oder 60 bis 140 Grad",
+"Heat protection: 0 (off) or 60 to 140 degrees",
+"Защита от перегрева: 0 (выкл) или 60–140 градусов"
+],
+[
+"Kein Speicher",
+"Out of memory",
+"Нет памяти"
+],
+[
+"Keine Internetverbindung: Heim-WLAN eintragen und in Reichweite sein",
+"No internet: enter home Wi-Fi and be in range",
+"Нет интернета: укажите домашний Wi‑Fi и будьте в зоне действия"
+],
+[
+"Lade Firmware",
+"Downloading firmware",
+"Загрузка прошивки"
+],
+[
+"MQTT braucht das Heim-WLAN: erst unter Verbindung eintragen",
+"MQTT needs home Wi-Fi: enter it under Connection first",
+"MQTT нужен домашний Wi‑Fi: сначала укажите его в разделе «Связь»"
+],
+[
+"Nachlauf 30 bis 900 Sekunden",
+"Power hold 30 to 900 seconds",
+"Удержание 30–900 секунд"
+],
+[
+"Nachlauf-Pin: -1 (keiner) oder 0, 1, 3, 18 bis 23",
+"Power-hold pin: -1 (none) or 0, 1, 3, 18 to 23",
+"Пин удержания: -1 (нет) или 0, 1, 3, 18–23"
+],
+[
+"Nur im Stand",
+"Only when stopped",
+"Только на стоянке"
+],
+[
+"Originalgrenze muss zwischen 10 und 25 km/h liegen. Erst die Originalwerte im Motor herstellen.",
+"Original limit must be between 10 and 25 km/h. Restore the original values in the motor first.",
+"Заводской предел должен быть от 10 до 25 км/ч. Сначала верните заводские значения в моторе."
+],
+[
+"Passwort braucht 8 bis 63 Zeichen",
+"Password needs 8 to 63 characters",
+"Пароль: от 8 до 63 символов"
+],
+[
+"Passwort falsch",
+"Wrong password",
+"Неверный пароль"
+],
+[
+"Passwort: nur einfache Zeichen ohne Umlaute",
+"Password: plain characters only",
+"Пароль: только латиница, цифры и знаки"
+],
+[
+"Port 1 bis 65535",
+"Port 1 to 65535",
+"Порт 1–65535"
+],
+[
+"Projekt oder Release auf GitHub nicht gefunden",
+"Project or release not found on GitHub",
+"Проект или релиз на GitHub не найден"
+],
+[
+"Pruefsumme falsch, nichts installiert",
+"Checksum wrong, nothing installed",
+"Неверная контрольная сумма, ничего не установлено"
+],
+[
+"Release ohne Versionsnummer",
+"Release without version number",
+"Релиз без номера версии"
+],
+[
+"Schreiben in den Speicher fehlgeschlagen",
+"Writing to memory failed",
+"Ошибка записи в память"
+],
+[
+"Suche nach Updates",
+"Checking for updates",
+"Поиск обновлений"
+],
+[
+"Testfahrt nur ohne Motor (am Schreibtisch)",
+"Test ride only without motor (at the desk)",
+"Тестовая поездка только без мотора (на столе)"
+],
+[
+"Ungueltiger Wert",
+"Invalid value",
+"Недопустимое значение"
+],
+[
+"Update laeuft bereits",
+"Update already running",
+"Обновление уже идёт"
+],
+[
+"WLAN-Name zu lang",
+"Wi-Fi name too long",
+"Имя сети слишком длинное"
+],
+[
+"WLAN-Passwort zu lang",
+"Wi-Fi password too long",
+"Пароль Wi‑Fi слишком длинный"
+],
+[
+"WLAN-Zeit: 0 (dauerhaft an) bis 240 Minuten",
+"Wi-Fi time: 0 (always on) to 240 minutes",
+"Время Wi‑Fi: 0 (всегда) до 240 минут"
+],
+[
+"Wunschgeschwindigkeit hoechstens 60 km/h",
+"Target speed at most 60 km/h",
+"Желаемая скорость не более 60 км/ч"
+],
+[
+"Wunschgeschwindigkeit muss über der Originalgrenze liegen",
+"Target speed must be above the original limit",
+"Желаемая скорость должна быть выше заводского предела"
+],
+[
+"Wunschgeschwindigkeit fehlt",
+"Target speed missing",
+"Не задана желаемая скорость"
+],
+[
+"Rad noch nicht eingerichtet",
+"Wheel not set up yet",
+"Колесо ещё не настроено"
+],
+[
+"Zu viele Versuche, bitte 30 s warten",
+"Too many attempts, please wait 30 s",
+"Слишком много попыток, подождите 30 с"
+],
+[
+"Update verfuegbar",
+"Update available",
+"Доступно обновление"
+],
+[
+"Kein Fahrtenspeicher in der Partitionstabelle",
+"No ride storage in the partition table",
+"Нет памяти поездок в таблице разделов"
+],
+[
+"Fahrtenspeicher zu klein",
+"Ride storage too small",
+"Память поездок слишком мала"
+],
+[
+"Für Home Assistant, die Uhrzeit im Fahrtenbuch und Updates aus dem Internet. Zuhause erreichst du das Gateway dann unter der Adresse, die hier nach dem Verbinden steht.",
+"For Home Assistant, the time in the ride log and updates from the internet. At home you can then reach the gateway at the address shown here after connecting.",
+"Для Home Assistant, времени в журнале поездок и обновлений из интернета. Дома шлюз будет доступен по адресу, который появится здесь после подключения."
+],
+[
+"Verbunden. Adresse: http://{0}",
+"Connected. Address: http://{0}",
+"Подключено. Адрес: http://{0}"
+]
+]

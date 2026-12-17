@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bafang-Gateway</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#0d1512;--card:#15211c;--ink:#e8f2ec;--dim:#93a89d;--g:#00c271;--b:#3d8bff;--y:#f2b134;--r:#ff5a4f;--line:#24362d}
+*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+header b{font-size:18px}#conn{font-size:13px;color:var(--dim);flex:1;text-align:right}
+header select{width:auto;min-height:34px;padding:2px 6px;font-size:14px;margin-left:10px}
+nav{display:flex;gap:2px;padding:6px 8px;background:var(--card);overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav button{flex:1 0 auto;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--dim);font:600 14px system-ui;white-space:nowrap}
+nav button.on{background:var(--line);color:var(--ink)}
+main{max-width:640px;margin:0 auto;padding:12px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+h2{font-size:17px;margin:0 0 6px}
+.big{font:700 76px/1 system-ui;text-align:center;margin:10px 0 0}.unit{font-size:15px;color:var(--dim);text-align:center}
+.mode{display:flex;gap:8px;margin-top:16px}
+.mode button{flex:1;min-height:64px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 18px/1.2 system-ui}
+.mode button small{display:block;font:500 14px system-ui;color:var(--dim)}
+.mode button.selL{border-color:var(--g);background:#00c27122}.mode button.selS{border-color:var(--b);background:#3d8bff22}
+.mode button:disabled{opacity:.45}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:14px;font-weight:600;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kv span{display:block;color:var(--dim);font-size:13px}.kv b{font-size:20px}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input,select{width:100%;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0b120f;color:var(--ink);font-size:16px}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0;transform:scale(1.3);margin:0 10px 0 2px}
+.opt{display:flex;align-items:flex-start;gap:4px;margin:10px 0;font-weight:600}.opt span{display:block;font-weight:400;color:var(--dim);font-size:14px}
+.hint{color:var(--dim);font-size:14px;margin:4px 0 0}
+.btn{display:inline-block;min-height:44px;padding:10px 16px;border-radius:8px;border:0;background:var(--g);color:#04130b;font:700 16px system-ui;margin:12px 8px 0 0;text-decoration:none;cursor:pointer}
+.btn.sec{background:var(--line);color:var(--ink)}.btn.red{background:var(--r);color:#fff}
+.btn:disabled{opacity:.5}
+.note{border-left:4px solid var(--y);padding:8px 10px;background:#f2b13414;border-radius:6px;margin-top:10px;font-size:15px}
+.note.ok{border-color:var(--g);background:#00c27114}.note.bad{border-color:var(--r);background:#ff5a4f14}
+.steps{margin:6px 0 0;padding:0;list-style:none}.steps li{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}.done{color:var(--g);font-weight:700}.todo{color:var(--y);font-weight:700}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;display:none;font-weight:600;max-width:90%;z-index:9}
+pre{white-space:pre-wrap;font-size:12px;color:var(--dim);max-height:300px;overflow:auto;margin:0}
+details summary{cursor:pointer;color:var(--dim);margin-top:12px}
+progress{width:100%;height:14px;margin-top:10px}
+#login{max-width:420px;margin:40px auto}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.ride{border-top:1px solid var(--line);padding:10px 0}.ride:first-child{border-top:0}
+.ride .t{display:flex;justify-content:space-between;gap:8px;font-weight:700}.ride .m{color:var(--dim);font-size:14px}
+.ride a{color:var(--b);font-size:14px}.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;background:var(--line);margin-left:6px;font-weight:600}
+</style></head><body>
+<header><b>Bafang-Gateway</b><span id="conn">verbinde …</span><select id="langSel" aria-label="Sprache / Language / Язык"><option value="de">DE</option><option value="en">EN</option><option value="ru">RU</option></select></header>
+
+<div id="login" class="card" style="display:none">
+<h2>Anmelden</h2>
+<p class="hint">Gerätepasswort des Gateways eingeben.</p>
+<form id="fLogin"><label for="lPass">Passwort</label><input id="lPass" type="password" autocomplete="current-password" required>
+<button class="btn" type="submit">Anmelden</button></form>
+</div>
+
+<div id="app" style="display:none">
+<nav id="tabs"><button data-t="drive" class="on">Fahren</button><button data-t="trips">Fahrten</button><button data-t="rim">Rad &amp; Tempo</button><button data-t="net">Verbindung</button><button data-t="diag">Diagnose</button></nav>
+<main>
+
+<section id="drive" class="on">
+<div id="setup" class="card" style="display:none">
+<h2>Einrichtung</h2>
+<p class="hint">Drei Schritte, danach ist das Gateway fertig.</p>
+<ul class="steps">
+<li><span>1. Gerätepasswort festlegen</span><a href="#" data-go="net" id="s1">offen</a></li>
+<li><span>2. Rad übernehmen</span><a href="#" data-go="rim" id="s2">offen</a></li>
+<li><span>3. Wunschgeschwindigkeit</span><a href="#" data-go="rim" id="s3">offen</a></li>
+</ul>
+</div>
+<div class="card">
+<div class="row"><span id="modeBadge" class="badge">…</span><span id="motorBadge" class="badge">…</span></div>
+<div class="big" id="speed">–</div><div class="unit">km/h, echte Geschwindigkeit</div>
+<div class="mode"><button id="bL">Original<small id="bLs">25 km/h</small></button><button id="bS">Schnell<small id="bSs">–</small></button></div>
+<p class="hint" id="modeHint"></p>
+</div>
+<div class="card grid">
+<div class="kv"><span>Akku</span><b id="batt">–</b></div>
+<div class="kv"><span>Leistung</span><b id="pow">–</b></div>
+<div class="kv"><span>Trittfrequenz</span><b id="cad">–</b></div>
+<div class="kv"><span>Motortemperatur</span><b id="mtemp">–</b></div>
+<div class="kv"><span>Tagesstrecke</span><b id="trip">–</b></div>
+<div class="kv"><span>Reichweite Display</span><b id="range">–</b></div>
+<div class="kv"><span>Reichweite gelernt</span><b id="rangeEst">–</b></div>
+<div class="kv"><span>Diese Fahrt</span><b id="rideNow">–</b></div>
+</div>
+<div id="heatNote" class="note bad" style="display:none">Hitzeschutz: Der Motor war zu heiß, Schnell ist bis zum nächsten Einschalten gesperrt.</div>
+</section>
+
+<section id="trips">
+<div class="card">
+<h2>Fahrtenbuch</h2>
+<div class="grid">
+<div class="kv"><span>Fahrten</span><b id="tRides">–</b></div>
+<div class="kv"><span>Kilometer gesamt</span><b id="tOdo">–</b></div>
+<div class="kv"><span>Energie gesamt</span><b id="tEnergy">–</b></div>
+<div class="kv"><span>Verbrauch gelernt</span><b id="tWhKm">–</b></div>
+<div class="kv"><span>Noch nicht gesendet</span><b id="tPending">–</b></div>
+<div class="kv"><span>Speicher Messpunkte</span><b id="tStore">–</b></div>
+</div>
+<p class="hint">Gespeichert wird beim Anhalten und alle 30 Sekunden, nichts geht verloren, wenn sich das Rad abschaltet. Im Modus Schnell werden nur Summen gespeichert: keine Messpunkte, kein Tempo.</p>
+<div id="storeErr" class="note bad" style="display:none"></div>
+<button class="btn sec" id="demoBtn" type="button">Testfahrt (2 min, ohne Motor)</button>
+<button class="btn sec" id="resendBtn" type="button">Alle neu senden</button>
+</div>
+<div class="card"><h2>Letzte Fahrten</h2><div id="rideList"><p class="hint">Noch keine Fahrten.</p></div></div>
+</section>
+
+<section id="rim">
+<form id="fRim" class="card">
+<h2>1. Rad</h2>
+<p class="hint">Die Originalwerte deines Motors. Sie gelten im Modus Original, und aus ihnen rechnet das Gateway die echte Geschwindigkeit fürs Display.</p>
+<button class="btn sec" type="button" id="readBtn">Werte aus dem Motor lesen</button>
+<div id="readNote" class="note" style="display:none"></div>
+<label for="wheel">Zollgröße</label><select id="wheel" required></select>
+<label for="circ">Echter Radumfang (mm)</label><input id="circ" type="number" min="400" max="2652" required>
+<p class="hint" id="circHint">Genau messen: Rad mit Fahrer eine Umdrehung abrollen, Strecke messen.</p>
+<label for="limit">Originalgrenze (km/h)</label><input id="limit" type="number" min="10" max="25" step="0.01" required>
+<button class="btn" type="submit">Rad speichern</button>
+</form>
+
+<form id="fSpeed" class="card">
+<h2>2. Schnell-Modus</h2>
+<label for="target">Wunschgeschwindigkeit (km/h)</label><input id="target" type="number" min="26" max="60" step="1" required>
+<p class="hint">Der Motor bekommt dafür ein kleineres Rad eingetragen und hilft dadurch länger mit. Die Schiebehilfe läuft dann etwas schneller.</p>
+<div id="preview" class="note ok"></div>
+<button class="btn" type="submit">Schnell-Modus speichern</button>
+</form>
+
+<form id="fOps" class="card">
+<h2>Bedienung</h2>
+<label for="inputMode">Umschalten mit</label>
+<select id="inputMode"><option value="0">nur dieser Seite</option><option value="2">dieser Seite und Taster an GPIO 2</option><option value="1">Kippschalter an GPIO 2</option></select>
+<p class="hint">Taster: kurz drücken wechselt, 3 s halten schaltet das WLAN ein. Kippschalter: geschlossen = Schnell, die Seite zeigt dann nur an.</p>
+<label class="opt"><input id="bootLegal" type="checkbox"><div>Beim Einschalten immer Original</div></label>
+<label for="ledBright">LED-Helligkeit</label><input id="ledBright" type="range" min="0" max="255">
+<details><summary>Erweitert</summary>
+<label class="opt"><input id="scaleTrip" type="checkbox"><div>Tagesstrecke und Reichweite mit umrechnen<span>Empfohlen. Nur ausschalten, wenn das Display diese Werte selbst richtig berechnet.</span></div></label>
+</details>
+<button class="btn" type="submit">Speichern</button>
+</form>
+
+<form id="fExtras" class="card">
+<h2>Fahrtenbuch und Zubehör</h2>
+<label class="opt"><input id="logOn" type="checkbox"><div>Fahrten aufzeichnen<span>Strecke, Zeit, Energie, Akku und Temperaturen. Im Modus Schnell nur die Summen.</span></div></label>
+<label for="heatC">Hitzeschutz ab Motortemperatur (°C)</label><input id="heatC" type="number" min="0" max="140">
+<p class="hint">0 = aus. Ist der Motor im Modus Schnell 30 Sekunden heißer, schaltet das Gateway beim nächsten Halt auf Original, bis zum nächsten Einschalten.</p>
+<details><summary>Zubehör an freien Pins</summary>
+<label for="gpsRx">GPS-Empfänger, Datenleitung an GPIO</label><input id="gpsRx" type="number" min="-1" max="23">
+<p class="hint">-1 = keiner. Erlaubt: 0, 1, 3, 18 bis 23. Ein GPS-Modul mit 9600 Baud (zum Beispiel NEO-6M) liefert die Strecke für die Karte, nur im Modus Original. Ohne Modul kann das Handy mit der Home-Assistant-App die Strecke liefern.</p>
+<label for="holdPin">Nachlauf-Ausgang an GPIO</label><input id="holdPin" type="number" min="-1" max="23">
+<label for="holdSec">Nachlauf höchstens (Sekunden)</label><input id="holdSec" type="number" min="30" max="900">
+<p class="hint">-1 = keiner. Für eine Selbsthalte-Schaltung: hält das Gateway nach dem Ausschalten des Rades kurz am Strom, bis die Fahrt gesendet ist. Änderungen an Pins gelten nach einem Neustart.</p>
+</details>
+<button class="btn" type="submit">Speichern</button>
+</form>
+</section>
+
+<section id="net">
+<form id="fPass" class="card">
+<h2>Gerätepasswort</h2>
+<p class="hint">Schützt das WLAN des Gateways und diese Seite. <span id="ssidTxt"></span></p>
+<label for="p1">Neues Passwort</label><input id="p1" type="password" minlength="8" maxlength="63" autocomplete="new-password" required>
+<label for="p2">Wiederholen</label><input id="p2" type="password" minlength="8" maxlength="63" autocomplete="new-password" required>
+<button class="btn" type="submit">Passwort speichern</button>
+</form>
+
+<form id="fSta" class="card">
+<h2>Heim-WLAN</h2>
+<p class="hint">Für Home Assistant, die Uhrzeit im Fahrtenbuch und Updates aus dem Internet. Zuhause erreichst du das Gateway dann unter der Adresse, die hier nach dem Verbinden steht.</p>
+<div id="staNote" class="note"></div>
+<label for="staSsid">WLAN-Name</label><input id="staSsid" maxlength="32" autocomplete="off">
+<label for="staPass">WLAN-Passwort</label><input id="staPass" type="password" maxlength="63" autocomplete="new-password">
+<button class="btn" type="submit">Speichern</button><button class="btn sec" type="button" id="staDel">Entfernen</button>
+</form>
+
+<form id="fMqtt" class="card">
+<h2>Home Assistant (MQTT)</h2>
+<p class="hint">Das Gateway meldet sich selbst in Home Assistant an: Gerät mit Akku, Leistung, Kilometerstand, Energie, letzter Fahrt, Firmware-Update und dem Ereignis „Fahrt beendet“. Braucht das Heim-WLAN und einen MQTT-Server (zum Beispiel das Mosquitto-Add-on).</p>
+<div id="mqttNote" class="note" style="display:none"></div>
+<label class="opt"><input id="mqttOn" type="checkbox"><div>MQTT einschalten</div></label>
+<label for="mqttHost">Server (IP oder Name)</label><input id="mqttHost" maxlength="63" autocomplete="off" placeholder="192.168.1.10">
+<label for="mqttPort">Port</label><input id="mqttPort" type="number" min="1" max="65535">
+<label for="mqttUser">Benutzer</label><input id="mqttUser" maxlength="32" autocomplete="off">
+<label for="mqttPass">Passwort</label><input id="mqttPass" type="password" maxlength="64" autocomplete="new-password">
+<label for="bikeName">Name des Rades in Home Assistant</label><input id="bikeName" maxlength="32">
+<details><summary>Erweitert</summary>
+<label class="opt"><input id="haDisc" type="checkbox"><div>Automatisch in Home Assistant anmelden (Discovery)</div></label>
+<label for="lang">Namen der Werte</label><select id="lang"><option value="0">Deutsch</option><option value="1">English</option><option value="2">Русский</option></select>
+<label for="mqttBase">Basis-Topic</label><input id="mqttBase" maxlength="32">
+<p class="hint" id="mqttTopic"></p>
+</details>
+<button class="btn" type="submit">Speichern</button>
+</form>
+
+<div class="card">
+<h2>Firmware</h2>
+<p>Installiert: Version <b id="fw">–</b></p>
+<form id="fRepo"><label for="repo">GitHub-Projekt</label><input id="repo" placeholder="besitzer/projekt" autocomplete="off">
+<button class="btn sec" type="submit">Projekt speichern</button></form>
+<button class="btn" id="updCheck" type="button">Nach Update suchen</button>
+<div id="updNote" class="note" style="display:none"></div>
+<pre id="updNotes" style="display:none;margin-top:8px"></pre>
+<progress id="updProg" value="0" max="100" style="display:none"></progress>
+<button class="btn" id="updInstall" type="button" style="display:none">Jetzt installieren</button>
+<details><summary>Datei von Hand aufspielen</summary>
+<label for="fwFile">Firmware-Datei (.bin), nur im Stand</label><input id="fwFile" type="file" accept=".bin">
+<progress id="prog" value="0" max="100" style="display:none"></progress>
+<button class="btn sec" id="fwBtn" type="button">Aufspielen</button>
+</details>
+</div>
+
+<form id="fAp" class="card">
+<h2>WLAN des Gateways</h2>
+<label for="apAtBoot">Einschalten</label>
+<select id="apAtBoot"><option value="1">bei jedem Einschalten des Rades</option><option value="0">nur mit Taster oder Schaltermuster</option></select>
+<p class="hint">Solange nur diese Seite umschaltet oder die Einrichtung fehlt, geht das WLAN immer beim Einschalten an.</p>
+<label for="apTimeoutMin">Ausschalten nach Minuten ohne Benutzung</label><input id="apTimeoutMin" type="number" min="0" max="240">
+<p class="hint">0 = dauerhaft an. Sonst geht nach dieser Zeit das WLAN des Gateways aus. Das Heim-WLAN bleibt verbunden, solange du zu Hause bist, und nach einer Fahrt sucht das Gateway alle 2 Minuten danach, um sie zu senden.</p>
+<button class="btn" type="submit">Speichern</button><button class="btn sec" type="button" id="wifiOff">WLAN jetzt aus</button>
+</form>
+</section>
+
+<section id="diag">
+<div class="card">
+<h2>Motor-Datensatz</h2>
+<div class="grid">
+<div class="kv"><span>Jetzt im Motor</span><b id="dCtrl">–</b></div>
+<div class="kv"><span>Original (gespeichert)</span><b id="dLegal">–</b></div>
+<div class="kv"><span>Schnell (berechnet)</span><b id="dFast">–</b></div>
+<div class="kv"><span>Umrechnung fürs Display</span><b id="fac">–</b></div>
+<div class="kv"><span>Tempo laut Motor</span><b id="spRaw">–</b></div>
+<div class="kv"><span>Schreibvorgänge</span><b id="wr">–</b></div>
+</div>
+<button class="btn sec" id="readBtn2" type="button">Motor neu lesen</button>
+</div>
+<div class="card grid">
+<div class="kv"><span>Spannung</span><b id="volt">–</b></div>
+<div class="kv"><span>Strom</span><b id="amp">–</b></div>
+<div class="kv"><span>Drehmoment-Wert</span><b id="tq">–</b></div>
+<div class="kv"><span>Controller</span><b id="temp">–</b></div>
+<div class="kv"><span>Nachrichten Motor → Display</span><b id="m2d">–</b></div>
+<div class="kv"><span>Nachrichten Display → Motor</span><b id="d2m">–</b></div>
+<div class="kv"><span>Verworfen</span><b id="drops">–</b></div>
+<div class="kv"><span>Bus-Off / Error-Passive</span><b id="bo">–</b></div>
+<div class="kv"><span>Laufzeit</span><b id="up">–</b></div>
+<div class="kv"><span>Geräte im Gateway-WLAN</span><b id="apc">–</b></div>
+<div class="kv"><span>Schreibvorgänge gesamt</span><b id="wrT">–</b></div>
+<div class="kv"><span>Einstellungsspeicher</span><b id="nvs">–</b></div>
+<div class="kv"><span>Uhrzeit</span><b id="clock">–</b></div>
+<div class="kv"><span>GPS</span><b id="gps">–</b></div>
+<div class="kv"><span>MQTT</span><b id="mq">–</b></div>
+</div>
+<div class="card">
+<h2>CAN-Mitschnitt</h2><p class="hint">Speichert die letzten 400 Nachrichten, für Fehlersuche.</p>
+<button class="btn sec" id="capBtn" type="button">Mitschnitt starten</button>
+<a class="btn sec" id="capDl" href="#">Herunterladen (<span id="capN">0</span>)</a>
+</div>
+<div class="card"><h2>Protokoll</h2><pre id="log"></pre></div>
+<div class="card">
+<h2>Gerät</h2>
+<button class="btn sec" id="reboot" type="button">Neustart</button>
+<button class="btn red" id="factory" type="button">Werkseinstellungen</button>
+<p class="hint">Werkseinstellungen löschen alle Einstellungen und das Gerätepasswort. Die Werte im Motor bleiben, wie sie gerade sind: vorher auf Original schalten.</p>
+</div>
+</section>
+</main>
+</div>
+<div id="toast"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const LANGS={de:'de-DE',en:'en-GB',ru:'ru-RU'};
+let lang=localStorage.getItem('gwlang')||'de';if(!LANGS[lang])lang='de';
+const D=/*I18N*/null;
+const T=(k,...a)=>{let s=(lang!=='de'&&D[lang]&&D[lang][k])||k;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};
+function applyLang(){
+  document.documentElement.lang=lang;$('langSel').value=lang;
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  while((n=w.nextNode())){
+    if(n.parentNode.closest('script,pre'))continue;
+    if(n._de===undefined){const v=n.nodeValue,t=v.trim();if(!t||!D.en[t])continue;n._de=t;n._pre=v.slice(0,v.indexOf(t));n._post=v.slice(v.indexOf(t)+t.length)}
+    n.nodeValue=n._pre+T(n._de)+n._post;
+  }
+  document.querySelectorAll('[placeholder]').forEach(e=>{if(e._de===undefined){if(!D.en[e.placeholder])return;e._de=e.placeholder}e.placeholder=T(e._de)});
+}
+const toast=t=>{const e=$('toast');e.textContent=T(t);e.style.display='block';clearTimeout(e.h);e.h=setTimeout(()=>e.style.display='none',3500)};
+let token=localStorage.getItem('gwt')||'',st=null,cfg=null,tab='drive',timer=null,lastRides=-1;
+const hdr=()=>token?{'X-Token':token}:{};
+async function api(u,body){
+  const r=await fetch(u,{method:body===undefined?'GET':'POST',headers:hdr(),cache:'no-store',body:body?new URLSearchParams(body):undefined});
+  let j={};try{j=await r.json()}catch(e){}
+  if(r.status===401){showLogin();throw new Error('Bitte anmelden')}
+  if(!r.ok||j.ok===false)throw new Error(j.msg||('Fehler '+r.status));
+  return j;
+}
+const num=(v,d)=>Number(v).toLocaleString(LANGS[lang],{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmt=(v,d,u)=>(v===null||v===undefined||v<0||isNaN(v))?'–':(num(v,d)+(u?' '+u:''));
+const kmh=v=>Number(v).toLocaleString(LANGS[lang],{maximumFractionDigits:2});
+const recTxt=r=>r?(kmh(r.limit)+' km/h, '+r.wheelName+', '+r.circ+' mm'):'–';
+
+// ---------- Anmeldung ----------
+function showLogin(){$('app').style.display='none';$('login').style.display='block';$('conn').textContent=T('nicht angemeldet');clearTimeout(timer)}
+async function start(){
+  try{
+    const i=await (await fetch('/api/info',{headers:hdr(),cache:'no-store'})).json();
+    $('fw').textContent=i.fw;
+    if(i.hasPass&&!i.authed)return showLogin();
+    if(!i.hasPass){const j=await (await fetch('/api/login',{method:'POST'})).json();token=j.token;localStorage.setItem('gwt',token)}
+    $('login').style.display='none';$('app').style.display='block';
+    await loadCfg();poll();
+  }catch(e){$('conn').textContent=T('keine Verbindung');setTimeout(start,3000)}
+}
+$('fLogin').onsubmit=async e=>{e.preventDefault();
+  try{const j=await api('/api/login',{pass:$('lPass').value});token=j.token;localStorage.setItem('gwt',token);$('lPass').value='';start()}
+  catch(err){toast(err.message)}};
+
+// ---------- Navigation ----------
+function go(t){tab=t;document.querySelectorAll('#tabs button').forEach(x=>{x.classList.toggle('on',x.dataset.t===t);if(x.dataset.t===t)x.scrollIntoView({inline:'nearest',block:'nearest'})});
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+  if(t==='rim'||t==='net')loadCfg();if(t==='trips')loadRides();window.scrollTo(0,0)}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.go)});
+
+// ---------- Schnell-Datensatz wie in der Firmware berechnen (für die Vorschau) ----------
+function fastRec(o,target){
+  if(!o||!cfg||!target)return null;
+  const lim=Math.round(o.limit*100),tgt=target*100;
+  if(tgt<=lim)return {err:T('Wunschgeschwindigkeit muss über {0} km/h liegen',kmh(o.limit))};
+  if(target>60)return {err:T('Höchstens 60 km/h')};
+  const c=Math.floor((o.circ*lim+Math.floor(tgt/2))/tgt);
+  if(c<400)return {err:T('Wunschgeschwindigkeit zu hoch')};
+  const W=cfg.wheels;let w=o.wheel;
+  if(w<0||c<W[w][1]||c>W[w][2]){w=-1;W.forEach((x,i)=>{if(x[3]&&c>=x[1]&&c<=x[2])w=i})}
+  if(w<0)return {err:T('Keine passende Zollgröße in der Bafang-Tabelle')};
+  return {limit:o.limit,wheel:w,wheelName:W[w][0],circ:c};
+}
+function curOrig(){const w=+$('wheel').value;return {limit:+$('limit').value,wheel:w,wheelName:cfg.wheels[w]?cfg.wheels[w][0]:'?',circ:+$('circ').value}}
+function preview(){
+  if(!cfg)return;const p=$('preview');
+  if(!cfg.rimOk){p.className='note';p.textContent=T('Zuerst oben das Rad speichern.');return}
+  const r=fastRec(cfg.orig,+$('target').value);
+  if(!r){p.className='note';p.textContent=T('Wunschgeschwindigkeit eingeben.');return}
+  if(r.err){p.className='note bad';p.textContent=r.err;return}
+  p.className='note ok';
+  p.textContent=T('Im Modus Schnell schreibt das Gateway: {0}. Der Motor unterstützt dann bis etwa {1} km/h. Das Display zeigt immer die echte Geschwindigkeit.',recTxt(r),num(cfg.orig.limit*cfg.orig.circ/r.circ,1));
+}
+function circHint(){const w=cfg&&cfg.wheels[+$('wheel').value];if(w)$('circHint').textContent=T('Für {0} erlaubt der Motor {1} bis {2} mm. Genau messen: Rad mit Fahrer eine Umdrehung abrollen.',w[0],w[1],w[2])}
+
+// ---------- Einstellungen laden ----------
+async function loadCfg(){
+  try{
+    cfg=await api('/api/settings');
+    const sel=$('wheel');if(!sel.options.length){sel.add(new Option('',''));cfg.wheels.forEach((w,i)=>sel.add(new Option(w[0],i)))}sel.options[0].text=T('bitte wählen');
+    if(cfg.rimOk){sel.value=cfg.orig.wheel;$('circ').value=cfg.orig.circ;$('limit').value=cfg.orig.limit}else if(!$('limit').value)$('limit').value=25;
+    $('target').value=cfg.target||'';
+    $('inputMode').value=cfg.inputMode;$('bootLegal').checked=cfg.bootLegal;$('scaleTrip').checked=cfg.scaleTrip;$('ledBright').value=cfg.ledBright;
+    $('apAtBoot').value=cfg.apAtBoot;$('apTimeoutMin').value=cfg.apTimeoutMin;
+    $('staSsid').value=cfg.staSsid;$('staPass').value='';$('staPass').placeholder=cfg.staHasPass?T('gespeichert, leer lassen = unverändert'):'';
+    $('repo').value=cfg.repo;
+    $('mqttOn').checked=cfg.mqttOn;$('mqttHost').value=cfg.mqttHost;$('mqttPort').value=cfg.mqttPort;$('mqttUser').value=cfg.mqttUser;
+    $('mqttPass').value='';$('mqttPass').placeholder=cfg.mqttHasPass?T('gespeichert, leer lassen = unverändert'):'';
+    $('mqttBase').value=cfg.mqttBase;$('haDisc').checked=cfg.haDisc;$('bikeName').value=cfg.bikeName;$('lang').value=cfg.lang;
+    $('logOn').checked=cfg.logOn;$('heatC').value=cfg.heatC;$('gpsRx').value=cfg.gpsRx;$('holdPin').value=cfg.holdPin;$('holdSec').value=cfg.holdSec;
+    $('ssidTxt').textContent=cfg.hasPass?T('WLAN-Name: {0}.',cfg.ssid):T('WLAN-Name: {0}, noch ohne Passwort.',cfg.ssid);
+    circHint();preview();
+  }catch(e){if(e.message!=='Bitte anmelden')toast('Einstellungen nicht lesbar')}
+}
+['target','wheel','circ','limit'].forEach(id=>$(id).addEventListener('input',()=>{circHint();preview()}));
+
+// ---------- Anzeige ----------
+const UPD=['','Suche …','','Update verfügbar','Lade …','Installiert','Fehler'];
+function render(s){
+  st=s;$('conn').textContent=s.staOn?T('verbunden · {0}',s.staIp):T('verbunden');
+  const setup=!s.hasPass||!s.rimOk||!s.fastOk;
+  $('setup').style.display=setup?'block':'none';
+  const mark=(el,ok)=>{el.textContent=T(ok?'erledigt':'jetzt einrichten');el.className=ok?'done':'todo'};
+  mark($('s1'),s.hasPass);mark($('s2'),s.rimOk);mark($('s3'),s.fastOk);
+  // Modus
+  let badge,col;
+  if(!s.rimOk){badge='nicht eingerichtet';col='#f2b13433'}
+  else if(s.writeFailed){badge='Motor hat nicht übernommen';col='#ff5a4f33'}
+  else if(s.pending){badge='stellt um …';col='#f2b13433'}
+  else if(s.open){badge='Schnell';col='#3d8bff33'}else{badge='Original';col='#00c27133'}
+  $('modeBadge').textContent=T(badge);$('modeBadge').style.background=col;
+  $('motorBadge').textContent=T(s.alive?'Motor verbunden':'kein Motor');$('motorBadge').style.background=s.alive?'#00c27133':'#ff5a4f33';
+  $('speed').textContent=s.speed<0?'–':num(s.speed,1);
+  $('bLs').textContent=kmh(s.legalKmh)+' km/h';$('bSs').textContent=s.target?s.target+' km/h':T('nicht eingestellt');
+  $('bL').className=(s.rimOk&&!s.open)?'selL':'';$('bS').className=(s.rimOk&&s.open)?'selS':'';
+  const web=s.input!==1;$('bL').disabled=!web||!s.rimOk;$('bS').disabled=!web||!s.fastOk;
+  let h='';
+  if(!s.rimOk)h='Erst das Rad einrichten. Bis dahin schreibt das Gateway nichts in den Motor.';
+  else if(!web)h='Der Modus wird mit dem Kippschalter gewählt.';
+  else if(s.writeFailed)h='Der Motor hat die Werte nicht übernommen. Details unter Diagnose. Modus erneut wählen versucht es noch einmal.';
+  else if(s.pending)h='Wird umgestellt, sobald das Rad steht.';
+  else if(!s.fastOk)h=T('Schnell: {0}.',T(s.fastWhy));
+  else h='Umgestellt wird nur im Stand.';
+  $('modeHint').textContent=T(h);
+  $('batt').textContent=fmt(s.batt,0,'%');$('pow').textContent=fmt(s.volt*s.amp,0,'W');$('cad').textContent=fmt(s.cad,0,T('U/min'));
+  $('mtemp').textContent=s.mtemp<-100?'–':s.mtemp+' °C';$('trip').textContent=fmt(s.trip,2,'km');$('range').textContent=fmt(s.range,0,'km');
+  $('rangeEst').textContent=fmt(s.rangeEst,0,'km');
+  $('rideNow').textContent=s.rideOn?(num(s.rideKm,2)+' km · '+num(s.rideMin,0)+' min'+(s.rideDemo?' ('+T('Test')+')':'')):'–';
+  $('heatNote').style.display=s.heatLock?'block':'none';
+  // Fahrtenbuch
+  $('tRides').textContent=s.rides;$('tOdo').textContent=num(s.odo,1)+' km';$('tEnergy').textContent=num(s.energyKwh,2)+' kWh';
+  $('tWhKm').textContent=s.whKm>0?num(s.whKm,1)+' Wh/km':T('lernt noch');$('tPending').textContent=s.ridesPending;$('tStore').textContent=s.storePct+' % · '+(s.storeKb>=1024?num(s.storeKb/1024,1)+' MB':s.storeKb+' KB');
+  $('storeErr').style.display=s.storeErr?'block':'none';$('storeErr').textContent=T(s.storeErr);
+  $('demoBtn').disabled=s.alive||s.rideOn;
+  if(tab==='trips'&&s.rides!==lastRides){lastRides=s.rides;loadRides()}
+  // MQTT
+  const mn=$('mqttNote');
+  if(cfg&&cfg.mqttOn){mn.style.display='block';mn.className=s.mqtt==='verbunden'?'note ok':(/abgelehnt|Fehler/.test(s.mqtt)?'note bad':'note');
+    mn.textContent=s.mqttId?T('Status: {0}. Gerät in Home Assistant: {1}',T(s.mqtt),s.mqttId):T('Status: {0}',T(s.mqtt))}else mn.style.display='none';
+  if(cfg)$('mqttTopic').textContent=T('Themen: {0}',(cfg.mqttBase||'bafang')+'/'+(s.mqttId||'bafang_xxxxxx')+'/…');
+  // Verbindung
+  const sn=$('staNote');
+  if(cfg&&cfg.staSsid){sn.style.display='block';sn.className=s.staOn?'note ok':'note';
+    sn.textContent=s.staOn?T('Verbunden. Adresse: http://{0}',s.staIp):T('Nicht verbunden. Das Gateway versucht es, solange sein WLAN an ist.')}
+  else sn.style.display='none';
+  const u=s.upd,un=$('updNote');
+  if(u.state){un.style.display='block';un.className=u.state===6?'note bad':(u.state===2||u.state===5?'note ok':'note');un.textContent=T(u.msg||UPD[u.state])}
+  $('updNotes').style.display=(u.state===3&&u.notes)?'block':'none';$('updNotes').textContent=u.notes;
+  $('updInstall').style.display=u.state===3?'inline-block':'none';
+  $('updProg').style.display=u.state===4?'block':'none';$('updProg').value=u.progress;
+  $('updCheck').disabled=u.state===1||u.state===4;
+  // Diagnose
+  $('dCtrl').textContent=s.ctrlKnown?recTxt(s.ctrl):T('unbekannt');$('dLegal').textContent=(cfg&&cfg.rimOk)?recTxt(cfg.orig):T('nicht eingerichtet');
+  $('dFast').textContent=s.fast?recTxt(s.fast):'–';$('fac').textContent='× '+num(s.factor,3);
+  $('spRaw').textContent=fmt(s.speedRaw,1,'km/h');$('wr').textContent=s.writes;
+  $('volt').textContent=fmt(s.volt,1,'V');$('amp').textContent=fmt(s.amp,1,'A');$('tq').textContent=s.torque;$('temp').textContent=s.temp+' °C';
+  $('m2d').textContent=s.m2d;$('d2m').textContent=s.d2m;$('drops').textContent=s.drops;$('bo').textContent=s.busoff+' / '+s.errpass;
+  $('up').textContent=Math.floor(s.uptime/60)+' min';$('apc').textContent=s.apClients;$('fw').textContent=s.fw;
+  $('wrT').textContent=s.writesTotal;$('nvs').textContent=T(s.nvsOk?'in Ordnung':'DEFEKT');$('clock').textContent=T(s.timeOk?'gestellt':'unbekannt');
+  $('gps').textContent=s.gpsFix?T('Fix, {0} Satelliten',s.gpsSats):T('kein Fix');$('mq').textContent=T(s.mqtt);
+  $('capN').textContent=s.capCount;$('capBtn').textContent=T(s.capOn?'Mitschnitt stoppen':'Mitschnitt starten');
+  $('capDl').href='/api/capture.csv?t='+token;
+  $('log').textContent=s.log.join('\n');
+}
+async function poll(){
+  clearTimeout(timer);
+  if(!document.hidden){try{render(await api('/api/status'))}catch(e){if(e.message==='Bitte anmelden')return;$('conn').textContent=T('keine Verbindung')}}
+  timer=setTimeout(poll,tab==='drive'?800:1500);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+
+// ---------- Aktionen ----------
+const act=(fn,ok)=>async e=>{if(e)e.preventDefault();try{const j=await fn();if(ok)toast(typeof ok==='function'?ok(j):ok);await loadCfg();poll()}catch(err){toast(err.message)}};
+$('bL').onclick=act(()=>api('/api/mode',{open:'0'}),'Original gewählt');
+$('bS').onclick=act(()=>api('/api/mode',{open:'1'}),'Schnell gewählt. Nur abseits öffentlicher Straßen.');
+async function readMotor(fill){
+  const seq=st?st.readSeq:0;await api('/api/read',{});toast('Lese Motor …');
+  for(let i=0;i<12;i++){await new Promise(r=>setTimeout(r,500));const s=await api('/api/status');render(s);
+    if(s.readSeq!==seq){if(fill)fillFromMotor(s.ctrl);return}}
+  toast('Motor antwortet nicht. Ist das Rad eingeschaltet?');
+}
+function fillFromMotor(c){
+  $('wheel').value=c.wheel;$('circ').value=c.circ;$('limit').value=c.limit;circHint();preview();
+  const n=$('readNote');n.style.display='block';
+  if(c.limit>25){n.className='note bad';n.textContent=T('Im Motor steht eine Grenze von {0} km/h. Das sind nicht die Originalwerte: bitte erst mit dem Laptop zurückstellen.',kmh(c.limit))}
+  else{n.className='note';n.textContent=T('Gelesen: {0}. Nur speichern, wenn das die Originalwerte deines Rades sind und nicht schon geänderte.',recTxt(c))}
+}
+$('readBtn').onclick=()=>readMotor(true).catch(e=>toast(e.message));
+$('readBtn2').onclick=()=>readMotor(false).catch(e=>toast(e.message));
+$('fRim').onsubmit=act(()=>api('/api/rim',{wheel:$('wheel').value,circ:$('circ').value,limit:$('limit').value}),'Rad gespeichert');
+$('fSpeed').onsubmit=act(()=>api('/api/speed',{target:$('target').value}),'Schnell-Modus gespeichert');
+$('fOps').onsubmit=act(()=>api('/api/ops',{inputMode:$('inputMode').value,bootLegal:$('bootLegal').checked?'1':'0',
+  scaleTrip:$('scaleTrip').checked?'1':'0',ledBright:$('ledBright').value}),'Gespeichert');
+$('fPass').onsubmit=act(async()=>{if($('p1').value!==$('p2').value)throw new Error('Die Passwörter sind verschieden');
+  const j=await api('/api/net',{apPass:$('p1').value});$('p1').value=$('p2').value='';token='';localStorage.removeItem('gwt');
+  setTimeout(()=>location.reload(),2500);return j},'Gespeichert. Das WLAN startet neu: mit dem neuen Passwort verbinden und anmelden.');
+$('fSta').onsubmit=act(()=>api('/api/net',{staSsid:$('staSsid').value,staPass:$('staPass').value}),'Gespeichert. Das WLAN startet neu, bitte kurz warten.');
+$('staDel').onclick=act(()=>api('/api/net',{staSsid:''}),'Heim-WLAN entfernt');
+$('fRepo').onsubmit=act(()=>api('/api/net',{repo:$('repo').value}),'Gespeichert');
+$('fMqtt').onsubmit=act(()=>api('/api/mqtt',{mqttOn:$('mqttOn').checked?'1':'0',mqttHost:$('mqttHost').value,mqttPort:$('mqttPort').value,
+  mqttUser:$('mqttUser').value,mqttPass:$('mqttPass').value,mqttBase:$('mqttBase').value,haDisc:$('haDisc').checked?'1':'0',
+  bikeName:$('bikeName').value,lang:$('lang').value}),'Gespeichert');
+$('fExtras').onsubmit=act(()=>api('/api/extras',{logOn:$('logOn').checked?'1':'0',heatC:$('heatC').value||'0',gpsRx:$('gpsRx').value||'-1',
+  holdPin:$('holdPin').value||'-1',holdSec:$('holdSec').value||'120'}),j=>j.restart?'Gespeichert. Pins gelten nach einem Neustart.':'Gespeichert');
+$('demoBtn').onclick=act(()=>api('/api/rides/demo',{}),'Testfahrt läuft 2 Minuten, danach etwa 1 Minute warten');
+$('resendBtn').onclick=()=>{if(confirm(T('Alle gespeicherten Fahrten noch einmal an Home Assistant senden?')))act(()=>api('/api/rides/resend',{}),'Wird gesendet, sobald MQTT verbunden ist')()};
+// ---------- Fahrtenbuch ----------
+async function loadRides(){
+  try{
+    const j=await api('/api/rides'),box=$('rideList');box.textContent='';
+    if(!j.rides.length){const p=document.createElement('p');p.className='hint';p.textContent=T('Noch keine Fahrten.');box.appendChild(p);return}
+    j.rides.forEach(r=>{
+      const d=document.createElement('div');d.className='ride';
+      const when=r.start?new Date(r.start*1000).toLocaleString(LANGS[lang],{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):T('Uhrzeit unbekannt');
+      const t=document.createElement('div');t.className='t';
+      const a=document.createElement('span');a.textContent=when;
+      [[r.demo,T('Test')],[r.fast_share_pct>0,T('Schnell {0} %',r.fast_share_pct)],[r.heat_protection,T('Hitzeschutz')],[!r.sent,T('nicht gesendet')]].forEach(x=>{if(x[0]){const g=document.createElement('span');g.className='tag';g.textContent=x[1];a.appendChild(g)}});
+      const b=document.createElement('span');b.textContent=num(r.distance_km,2)+' km';t.append(a,b);
+      const m=document.createElement('div');m.className='m';
+      const parts=[T('{0} min in Bewegung',num(r.moving_min,0)),num(r.energy_wh,0)+' Wh'];
+      if(r.wh_per_km!==null)parts.push(num(r.wh_per_km,1)+' Wh/km');
+      if(r.avg_speed_kmh!==null)parts.push('Ø '+num(r.avg_speed_kmh,1)+' km/h');
+      parts.push(T('Akku {0} → {1} %',r.battery_start,r.battery_end));
+      if(r.max_motor_temp!==null)parts.push(T('Motor bis {0} °C',r.max_motor_temp));
+      m.textContent=parts.join(' · ');
+      d.append(t,m);
+      if(r.detail){const l=document.createElement('a');l.href='/api/ride.csv?id='+r.id+'&t='+token;l.textContent=T('Messpunkte als CSV');d.appendChild(l)}
+      box.appendChild(d);
+    });
+  }catch(e){if(e.message!=='Bitte anmelden')toast('Fahrten nicht lesbar')}
+}
+$('fAp').onsubmit=act(()=>api('/api/net',{apAtBoot:$('apAtBoot').value,apTimeoutMin:$('apTimeoutMin').value}),'Gespeichert');
+$('wifiOff').onclick=act(()=>api('/api/wifioff',{}),'WLAN geht aus');
+$('updCheck').onclick=act(()=>api('/api/ota/check',{}));
+$('updInstall').onclick=()=>{if(confirm(T('Update jetzt installieren? Das Gateway startet danach neu. Nur im Stand.')))act(()=>api('/api/ota/install',{}))()};
+$('capBtn').onclick=act(()=>api('/api/capture',{on:st&&st.capOn?'0':'1'}));
+$('reboot').onclick=()=>{if(confirm(T('Gateway neu starten?')))act(()=>api('/api/reboot',{}),'Startet neu')()};
+$('factory').onclick=()=>{if(confirm(T('Wirklich alle Einstellungen und das Passwort löschen?')))act(()=>api('/api/factory',{}),'Zurückgesetzt, startet neu')()};
+$('fwBtn').onclick=()=>{
+  const f=$('fwFile').files[0];if(!f)return toast('Bitte zuerst eine .bin-Datei wählen');
+  const fd=new FormData();fd.append('firmware',f,f.name);
+  const x=new XMLHttpRequest();x.open('POST','/update');if(token)x.setRequestHeader('X-Token',token);$('prog').style.display='block';
+  x.upload.onprogress=e=>{if(e.lengthComputable)$('prog').value=e.loaded/e.total*100};
+  x.onload=()=>{let m='Fertig, das Gateway startet neu';try{const j=JSON.parse(x.responseText);if(!j.ok)m=j.msg}catch(e){}toast(m)};
+  x.onerror=()=>toast('Übertragung abgebrochen');x.send(fd);
+};
+$('langSel').onchange=()=>{lang=$('langSel').value;localStorage.setItem('gwlang',lang);applyLang();if(cfg)loadCfg();if(st)render(st);if(tab==='trips')loadRides()};
+applyLang();
+start();
+}
+</script></body></html>

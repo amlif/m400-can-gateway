@@ -1,0 +1,20 @@
+# Kilometer und Energie je Woche, Monat und Jahr.
+# Als Paket: in configuration.yaml unter "homeassistant: packages: ebike: !include ebike_statistik.yaml"
+# oder dieselben Zähler per Oberfläche anlegen: Einstellungen → Geräte & Dienste → Helfer → Verbrauchszähler.
+utility_meter:
+  ebike_km_woche:
+    name: E-Bike Kilometer diese Woche
+    source: sensor.bafang_xxxxxx_odometer
+    cycle: weekly
+  ebike_km_monat:
+    name: E-Bike Kilometer diesen Monat
+    source: sensor.bafang_xxxxxx_odometer
+    cycle: monthly
+  ebike_km_jahr:
+    name: E-Bike Kilometer dieses Jahr
+    source: sensor.bafang_xxxxxx_odometer
+    cycle: yearly
+  ebike_energie_monat:
+    name: E-Bike Energie diesen Monat
+    source: sensor.bafang_xxxxxx_energy_total
+    cycle: monthly

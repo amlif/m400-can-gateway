@@ -1,0 +1,106 @@
+# Ansicht „E-Bike“ – im Dashboard: Bearbeiten → ⋮ → Rohdaten-Editor → unter "views:" einfügen.
+# bafang_xxxxxx durch deine Geräte-ID ersetzen, person.ich durch deine Person oder dein Handy.
+title: E-Bike
+path: e-bike
+icon: mdi:bike
+type: sections
+max_columns: 3
+sections:
+  - type: grid
+    cards:
+      - type: heading
+        heading: Jetzt
+        icon: mdi:bike-fast
+      - type: tile
+        entity: sensor.bafang_xxxxxx_battery
+        color: green
+      - type: tile
+        entity: sensor.bafang_xxxxxx_range_est
+        color: teal
+      - type: tile
+        entity: sensor.bafang_xxxxxx_mode
+        color: blue
+      - type: tile
+        entity: binary_sensor.bafang_xxxxxx_riding
+        color: orange
+      - type: tile
+        entity: sensor.bafang_xxxxxx_power
+        color: amber
+      - type: tile
+        entity: sensor.bafang_xxxxxx_speed
+        color: purple
+      - type: tile
+        entity: sensor.bafang_xxxxxx_motor_temp
+        color: red
+      - type: tile
+        entity: sensor.bafang_xxxxxx_cadence
+        color: cyan
+  - type: grid
+    cards:
+      - type: heading
+        heading: Letzte Fahrt
+        icon: mdi:map-marker-path
+      - type: tile
+        entity: sensor.bafang_xxxxxx_last_distance
+        color: blue
+      - type: tile
+        entity: sensor.bafang_xxxxxx_last_duration
+        color: indigo
+      - type: tile
+        entity: sensor.bafang_xxxxxx_last_avg
+        color: purple
+      - type: tile
+        entity: sensor.bafang_xxxxxx_last_energy
+        color: amber
+      - type: tile
+        entity: sensor.bafang_xxxxxx_last_wh_km
+        color: orange
+      - type: tile
+        entity: sensor.bafang_xxxxxx_last_battery
+        color: green
+      - type: map
+        entities:
+          - person.ich
+        hours_to_show: 12
+        grid_options:
+          columns: full
+          rows: 5
+  - type: grid
+    cards:
+      - type: heading
+        heading: Statistik
+        icon: mdi:chart-bar
+      - type: tile
+        entity: sensor.bafang_xxxxxx_odometer
+        color: blue
+      - type: tile
+        entity: sensor.bafang_xxxxxx_rides
+        color: teal
+      - type: statistics-graph
+        title: Kilometer je Woche
+        entities:
+          - sensor.bafang_xxxxxx_odometer
+        stat_types:
+          - change
+        chart_type: bar
+        period: week
+        days_to_show: 90
+        grid_options:
+          columns: full
+      - type: statistics-graph
+        title: Energie je Monat
+        entities:
+          - sensor.bafang_xxxxxx_energy_total
+        stat_types:
+          - change
+        chart_type: bar
+        period: month
+        days_to_show: 365
+        grid_options:
+          columns: full
+      - type: tile
+        entity: sensor.bafang_xxxxxx_wh_per_km
+        color: orange
+      - type: tile
+        entity: update.bafang_xxxxxx_firmware
+        color: grey

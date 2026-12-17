@@ -1,0 +1,10 @@
+# Bafang-Gateway – ESP32-C6 mit 16 MB Flash
+# Zwei Programmplätze für Updates per WLAN, rund 8 MB Fahrtenbuch (Messpunkt jede Sekunde,
+# weit über 100 Stunden Fahrt). Einmal per USB aufspielen, danach alles per WLAN.
+# Name,   Type, SubType,  Offset,   Size,     Flags
+nvs,      data, nvs,      0x9000,   0x5000,
+otadata,  data, ota,      0xe000,   0x2000,
+app0,     app,  ota_0,    0x10000,  0x400000,
+app1,     app,  ota_1,    0x410000, 0x400000,
+rides,    data, 0x40,     0x810000, 0x7E0000,
+coredump, data, coredump, 0xFF0000, 0x10000,

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="background:#fff;color:#000" viewBox="0 0 1200 740" role="img" aria-label="Schaltplan: Motor-Stecker X1 und Display-Stecker X2 sind über Plus, PL und Masse direkt verbunden; die CAN-Leitungen enden an je einem Transceiver, die über GPIO 4 und 5 sowie GPIO 6 und 7 am ESP32-C6 hängen; Versorgung von P+ über Sicherung F1 direkt auf den Wandler U1 mit 5 V für den ESP, EN von U1 fest an VIN+, P+ wird vom Rad selbst geschaltet; PL nur durchgeschleift; empfohlener Pull-up-Widerstand R5 an GPIO 4; optionaler Taster oder Schalter S1 an GPIO 2." font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7bd6"/></marker>
+</defs>
+
+<!-- Stecker X1 Motor -->
+<rect x="20" y="70" width="130" height="250" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="85" y="58" text-anchor="middle" font-weight="600">X1 zum Motor</text>
+<text x="85" y="312" text-anchor="middle" font-size="11">Higo 5-pol.</text>
+<g text-anchor="end">
+<text x="140" y="104">P+ 36–42 V</text><text x="140" y="144">PL / Key</text><text x="140" y="184">GND</text>
+<text x="140" y="259">CAN_H</text><text x="140" y="289">CAN_L</text>
+</g>
+<!-- Stecker X2 Display -->
+<rect x="1050" y="70" width="130" height="250" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="1115" y="58" text-anchor="middle" font-weight="600">X2 zum Display</text>
+<text x="1115" y="312" text-anchor="middle" font-size="11">Higo 5-pol.</text>
+<g>
+<text x="1060" y="104">P+</text><text x="1060" y="144">PL / Key</text><text x="1060" y="184">GND</text>
+<text x="1060" y="259">CAN_H</text><text x="1060" y="289">CAN_L</text>
+</g>
+
+<!-- Durchschleifen -->
+<line x1="150" y1="100" x2="1050" y2="100" stroke="#d1453b" stroke-width="2.5"/>
+<line x1="150" y1="140" x2="1050" y2="140" stroke="currentColor" stroke-width="2"/>
+<line x1="150" y1="180" x2="1050" y2="180" stroke="currentColor" stroke-width="2"/>
+<text x="600" y="90" text-anchor="middle" font-size="12">P+, PL und GND 1:1 durchgeschleift</text>
+
+<!-- CAN Motorseite -->
+<line x1="150" y1="255" x2="230" y2="255" stroke="#2f7bd6" stroke-width="2.5"/>
+<line x1="150" y1="285" x2="230" y2="285" stroke="#2f7bd6" stroke-width="2.5"/>
+<!-- T0 -->
+<text x="295" y="200" text-anchor="middle" font-weight="600">T0 CAN-Modul Motor</text><text x="295" y="216" text-anchor="middle" font-size="11">SN65HVD230</text>
+<rect x="230" y="225" width="130" height="110" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="238" y="259">CANH</text><text x="238" y="289">CANL</text>
+<text x="352" y="259" text-anchor="end">CTX</text><text x="352" y="289" text-anchor="end">CRX</text>
+<text x="295" y="309" text-anchor="middle" font-size="11">R120: nach Messung</text>
+<text x="270" y="329" text-anchor="middle" font-size="11">3V3</text><text x="320" y="329" text-anchor="middle" font-size="11">GND</text>
+
+<!-- T0 <-> ESP -->
+<line x1="470" y1="255" x2="362" y2="255" stroke="#2f7bd6" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="360" y1="285" x2="468" y2="285" stroke="#2f7bd6" stroke-width="2" marker-end="url(#ar)"/>
+
+<!-- R5 Pull-up -->
+<line x1="435" y1="255" x2="435" y2="238" stroke="currentColor" stroke-width="1.5"/>
+<rect x="428" y="208" width="14" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
+<line x1="435" y1="208" x2="435" y2="198" stroke="currentColor" stroke-width="1.5"/>
+<text x="435" y="195" text-anchor="middle" font-size="11">3V3</text>
+<text x="446" y="228" font-size="11" font-weight="600">R5</text><text x="446" y="241" font-size="10">10k, empfohlen</text>
+<circle cx="435" cy="255" r="3.5" fill="currentColor"/>
+
+<!-- ESP -->
+<rect x="470" y="215" width="260" height="260" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<rect x="580" y="207" width="40" height="8" fill="currentColor"/>
+<text x="600" y="200" text-anchor="middle" font-size="11">USB-C: Flashen, Diagnose</text>
+<text x="478" y="259">GPIO4 TWAI0_TX</text><text x="478" y="289">GPIO5 TWAI0_RX</text>
+<text x="722" y="259" text-anchor="end">TWAI1_TX GPIO6</text><text x="722" y="289" text-anchor="end">TWAI1_RX GPIO7</text>
+<text x="600" y="352" text-anchor="middle" font-weight="600" font-size="15">A1 ESP32-C6-N4 DevKit</text>
+<text x="600" y="372" text-anchor="middle" font-size="12">TWAI0 = Motor, TWAI1 = Display</text>
+<text x="722" y="434" text-anchor="end">GPIO2 Modus (optional)</text>
+<text x="520" y="466" text-anchor="middle" font-size="11">GND</text><text x="580" y="466" text-anchor="middle" font-size="11">3V3</text><text x="690" y="466" text-anchor="middle" font-size="11">5V</text>
+
+<!-- ESP <-> T1 -->
+<line x1="730" y1="255" x2="838" y2="255" stroke="#2f7bd6" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="840" y1="285" x2="732" y2="285" stroke="#2f7bd6" stroke-width="2" marker-end="url(#ar)"/>
+
+<!-- R6 entfällt: GPIO6 hat nach dem Reset einen internen Pull-up (Datenblatt Tab. 2-1) -->
+
+<!-- T1 -->
+<text x="905" y="200" text-anchor="middle" font-weight="600">T1 CAN-Modul Display</text><text x="905" y="216" text-anchor="middle" font-size="11">SN65HVD230</text>
+<rect x="840" y="225" width="130" height="110" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="848" y="259">CTX</text><text x="848" y="289">CRX</text>
+<text x="962" y="259" text-anchor="end">CANH</text><text x="962" y="289" text-anchor="end">CANL</text>
+<text x="905" y="309" text-anchor="middle" font-size="11">R120: nach Messung</text>
+<text x="880" y="329" text-anchor="middle" font-size="11">3V3</text><text x="930" y="329" text-anchor="middle" font-size="11">GND</text>
+<line x1="970" y1="255" x2="1050" y2="255" stroke="#2f7bd6" stroke-width="2.5"/>
+<line x1="970" y1="285" x2="1050" y2="285" stroke="#2f7bd6" stroke-width="2.5"/>
+
+<!-- Modusschalter -->
+<line x1="730" y1="430" x2="770" y2="430" stroke="currentColor" stroke-width="2"/>
+<circle cx="770" cy="430" r="3" fill="currentColor"/>
+<line x1="770" y1="430" x2="802" y2="414" stroke="currentColor" stroke-width="2"/>
+<circle cx="806" cy="430" r="3" fill="currentColor"/>
+<polyline points="806,430 830,430 830,580" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="788" y="404" text-anchor="middle" font-weight="600">S1 optional</text>
+<text x="942" y="455" font-size="11">Taster oder Kippschalter,</text><text x="942" y="470" font-size="11">Art auf der Webseite wählen.</text><text x="942" y="485" font-size="11">Ohne S1: Pin frei lassen.</text>
+
+<!-- 3V3-Schiene -->
+<polyline points="270,335 270,540 880,540 880,335" fill="none" stroke="currentColor" stroke-width="2"/>
+<line x1="580" y1="475" x2="580" y2="540" stroke="currentColor" stroke-width="2"/>
+<circle cx="580" cy="540" r="4" fill="currentColor"/>
+<text x="430" y="533" text-anchor="middle" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke">3V3 aus dem ESP</text>
+
+<!-- GND-Schiene -->
+<line x1="190" y1="180" x2="190" y2="580" stroke="currentColor" stroke-width="2"/>
+<circle cx="190" cy="180" r="4" fill="currentColor"/>
+<line x1="190" y1="580" x2="930" y2="580" stroke="currentColor" stroke-width="2"/>
+<line x1="320" y1="335" x2="320" y2="580" stroke="currentColor" stroke-width="2"/>
+<line x1="520" y1="475" x2="520" y2="580" stroke="currentColor" stroke-width="2"/>
+<line x1="930" y1="335" x2="930" y2="580" stroke="currentColor" stroke-width="2"/>
+<g fill="currentColor"><circle cx="320" cy="580" r="4"/><circle cx="520" cy="580" r="4"/><circle cx="830" cy="580" r="4"/><circle cx="570" cy="580" r="4"/></g>
+<text x="430" y="573" text-anchor="middle" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke">GND gemeinsam</text>
+
+<!-- Versorgung -->
+<line x1="210" y1="100" x2="210" y2="680" stroke="#d1453b" stroke-width="2.5"/>
+<circle cx="210" cy="100" r="4" fill="#d1453b"/>
+<line x1="210" y1="680" x2="240" y2="680" stroke="#d1453b" stroke-width="2.5"/>
+<rect x="240" y="670" width="60" height="20" fill="none" stroke="#d1453b" stroke-width="2"/>
+<line x1="240" y1="680" x2="300" y2="680" stroke="#d1453b" stroke-width="1.5"/>
+<text x="222" y="660" font-weight="600">F1 500 mA flink</text>
+<line x1="300" y1="680" x2="330" y2="680" stroke="#d1453b" stroke-width="2.5"/>
+<line x1="330" y1="680" x2="490" y2="680" stroke="#d1453b" stroke-width="2.5"/>
+<!-- EN fest an VIN+ -->
+<polyline points="470,680 470,636 515,636 515,650" fill="none" stroke="#d1453b" stroke-width="2"/>
+<circle cx="470" cy="680" r="3.5" fill="#d1453b"/>
+<text x="410" y="724" text-anchor="middle" font-size="11">Variante A: EN fest an VIN+, das Rad schaltet P+ selbst. Variante B siehe Text</text>
+<rect x="490" y="650" width="130" height="60" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="515" y="664" text-anchor="middle" font-size="10">EN</text>
+<text x="555" y="682" text-anchor="middle" font-weight="600" font-size="12">U1 Wandler 5 V</text>
+<text x="555" y="700" text-anchor="middle" font-size="11">HW-788, 7–100 V</text>
+<line x1="570" y1="650" x2="570" y2="580" stroke="currentColor" stroke-width="2"/>
+<polyline points="620,680 690,680 690,475" fill="none" stroke="#d1453b" stroke-width="2.5"/>
+<text x="698" y="625" font-size="12" fill="#d1453b">5 V direkt, ohne Diode</text>
+</svg>
