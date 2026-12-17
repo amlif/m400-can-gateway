@@ -19,7 +19,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Weboberfläche prüfen (webui.h aktuell?)
         run: python3 firmware/tools/make_webui.py --check
       - name: Fahrtenbuch am PC testen
@@ -40,7 +40,7 @@ jobs:
             maxsize: 4194304
             flags: -DOTA_ASSET_NAME=\"bafang-gateway-16mb-update.bin\"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: arduino/setup-arduino-cli@v2
       - name: ESP32-Kern installieren
         run: |
@@ -56,7 +56,7 @@ jobs:
           mkdir -p dist
           cp out/BafangGateway.ino.bin        dist/bafang-gateway-${{ matrix.board }}-update.bin
           cp out/BafangGateway.ino.merged.bin dist/bafang-gateway-${{ matrix.board }}-komplett.bin
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: firmware-${{ matrix.board }}
           path: dist/*.bin
@@ -66,8 +66,8 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
         with:
           path: dist
           merge-multiple: true
@@ -75,7 +75,7 @@ jobs:
         run: |
           v=$(grep -oP '#define FW_VERSION "\K[^"]+' firmware/BafangGateway/BafangGateway.ino)
           [ "v$v" = "${GITHUB_REF_NAME}" ] || (echo "Tag ${GITHUB_REF_NAME} passt nicht zu FW_VERSION $v" && exit 1)
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: dist/*.bin
           generate_release_notes: true

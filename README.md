@@ -32,7 +32,7 @@ Die genaue Liste, den Schaltplan und alle Schritte findest du in der **[Bauanlei
 ## So geht's
 
 1. **Bauen** nach der Bauanleitung. Vorher am Rad messen, wie dein Rad den Plus-Anschluss schaltet. Davon hängt ab, wie der Wandler angeschlossen wird.
-2. **Firmware aufspielen**, einmal per USB: Aus dem [neuesten Release](../../releases/latest) die Datei `bafang-gateway-4mb-komplett.bin` (oder `-16mb-`) laden und zum Beispiel mit [esptool-js](https://espressif.github.io/esptool-js/) ab Adresse `0x0` aufspielen.
+2. **Firmware aufspielen**, einmal per USB: Aus dem [neuesten Release](../../releases/latest) die Datei `bafang-gateway-4mb-komplett.bin` (oder `-16mb-`) laden und ab Adresse `0x0` aufspielen. Das geht direkt im Browser, ohne Programm zu installieren: in **Chrome oder Edge** die Seite [esptool-js](https://espressif.github.io/esptool-js/) öffnen (Firefox und Safari können das nicht).
 3. **Einrichten:** Mit dem Handy ins WLAN **Bafang-GW-…** gehen und `http://192.168.4.1` öffnen. Die Seite führt in drei Schritten durch: Passwort festlegen, Originalwerte aus dem Motor übernehmen, Wunschgeschwindigkeit eintragen.
 
 Spätere Updates gehen über die Webseite: unter „Verbindung“ das GitHub-Projekt `amlif/m400-can-gateway` eintragen. **Nie ein USB-Kabel anstecken, solange das Gateway am Rad hängt.**

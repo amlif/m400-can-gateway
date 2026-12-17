@@ -32,7 +32,7 @@ The full parts list, the schematic and all steps are in the **[build guide](hard
 ## How it works
 
 1. **Build** it following the build guide. First measure how your bike switches the plus line; this decides how the converter is wired.
-2. **Flash the firmware** once over USB: download `bafang-gateway-4mb-komplett.bin` (or `-16mb-`) from the [latest release](../../releases/latest) and write it at address `0x0`, for example with [esptool-js](https://espressif.github.io/esptool-js/).
+2. **Flash the firmware** once over USB: download `bafang-gateway-4mb-komplett.bin` (or `-16mb-`) from the [latest release](../../releases/latest) and write it at address `0x0`. This works right in the browser, no software to install: open [esptool-js](https://espressif.github.io/esptool-js/) in **Chrome or Edge** (Firefox and Safari cannot do this).
 3. **Set up:** join the Wi-Fi **Bafang-GW-…** with your phone and open `http://192.168.4.1`. Three steps: set a password, take over the original values from the motor, enter the desired speed.
 
 Later updates go through the web page: under “Verbindung” (Connection) enter the GitHub project `amlif/m400-can-gateway`. **Never plug in a USB cable while the gateway is connected to the bike.**
