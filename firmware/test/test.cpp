@@ -130,6 +130,7 @@ static void verifyLast() {
   printf("PRUEFUNG: geschrieben %zu, gelesen %zu, abweichend %zu | Datensaetze: voll %d, doppelt %d, sonstige %d | %.1f Byte je Messpunkt\n",
          g_truth.size(), got.size(), bad, full, pair, other, got.size() ? (full + pair) * 16.0 / got.size() : 0.0);
 }
+static void expect(bool ok, const char *what) { printf("%s: %s\n", ok ? "ok" : "FEHLER", what); if (!ok) g_fail = true; }
 static void report(const char *tag) {
   printf("[%s] Fahrten=%u odo=%.2f km Warteschlange=%u ungesendet=%u Speicher=%.0f%% oldSeq=%u wSeq=%u erases=%d writeErr=%d\n", tag, rides::rideCount, rides::odoM / 1000.0, rides::q.n, rides::pending(), rides::storePct(), rides::oldSeq, rides::wSeq, g_erases, g_writeErr);
   for (int i = 0; i < rides::q.n; i++) { auto &e = rides::q.e[i]; printf("   Fahrt %u: %.3f km (Schnell %.3f) %u s, vmax %.1f, Messpunkte %d\n", e.s.seg, e.s.distM / 1000.0, e.s.distFastM / 1000.0, e.s.durS, e.s.vmaxOrig / 100.0, countSamples(e)); }
@@ -154,10 +155,21 @@ int main(int argc, char **argv) {
     verifyLast(); powerOff();
   } else if (sc == "reallong") {              // wie real, ohne Prüfung (für Kapazität)
     g_rng = 777 + rides::bootId; g_real = true; g_motor = true; step(0, 5000); for (int i = 0; i < 3; i++) { step(20, 1170000); step(0, 30000); } step(0, 3000); g_motor = false; powerOff();
+  } else if (sc == "home") {                  // Ampel 25 s, heim, Stand im Heimnetz: Fahrt endet nach 30 s, nicht vorher
+    g_motor = true; step(0, 5000); step(20, 120000); step(0, 25000); step(20, 120000); rides::homeLink = true;
+    step(0, 29000); expect(rides::pending() == 0, "nach 29 s noch offen"); step(0, 3000); expect(rides::pending() == 1, "nach 32 s fertig");
+    step(0, 60000); g_motor = false; powerOff(); expect(rides::q.n == 1, "genau eine Fahrt");
+  } else if (sc == "homeagain") {             // zu Hause 1 min Stand, dann noch eine Fahrt
+    g_motor = true; rides::homeLink = true; step(0, 5000); step(20, 60000); step(0, 60000); step(20, 60000); step(0, 40000); g_motor = false; powerOff();
+    expect(rides::q.n == 2, "zwei getrennte Fahrten");
+  } else if (sc == "away") {                  // 10 min Stand ohne Heimnetz: bleibt eine Fahrt
+    g_motor = true; step(0, 5000); step(20, 60000); step(0, 600000); expect(rides::pending() == 0, "Halt unterwegs teilt nicht"); step(20, 60000); step(0, 6000); g_motor = false; powerOff();
+  } else if (sc == "one") {                   // Neustart: genau eine Fahrt vorhanden
+    expect(rides::q.n == 1, "nach Neustart genau eine Fahrt");
   } else if (sc == "upload") {               // alles als gesendet markieren
     for (int i = 0; i < rides::q.n; i++) rides::q.e[i].sent = 1; rides::saveQueue(); powerOff();
   }
   report(sc.c_str());
-  if (g_fail) { printf("FEHLER: Messpunkte stimmen nicht\n"); return 1; }
+  if (g_fail) { printf("FEHLER: Test nicht bestanden\n"); return 1; }
   return 0;
 }

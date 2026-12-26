@@ -18,3 +18,6 @@ echo "== alte Aufteilung (128 KB): echte Stunde geprüft";  t 128 real
 echo "== alte Aufteilung: 7 lange Fahrten";                t 128 long long long long long long long boot
 echo "== 16 MB (8 MB): echte Stunde geprüft";              t 8064 real
 echo "== 16 MB: 7 lange Fahrten";                          t 8064 long long long long long long long boot
+echo "== zu Hause angekommen, Rad noch an";                 t 512 home one
+echo "== zu Hause, danach zweite Fahrt";                   t 512 homeagain boot
+echo "== langer Halt unterwegs";                           t 512 away one

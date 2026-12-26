@@ -73,7 +73,7 @@ struct SpeedRec;
 #error "Dieser Sketch ist für den ESP32-C6 geschrieben (zwei TWAI-Controller)."
 #endif
 
-#define FW_VERSION "3.1.0"
+#define FW_VERSION "3.1.2"
 static const char *HOSTNAME   = "bafang-gateway";
 // Name der Update-Datei im GitHub-Release. Je Board-Größe eine eigene Datei, damit ein Gerät
 // nie die Firmware für die andere Speicheraufteilung lädt. Beim Bau für 16 MB:
@@ -603,6 +603,16 @@ static void setLed(uint8_t r, uint8_t g, uint8_t b, uint8_t bright) {
 #endif
 }
 static std::atomic<bool> wifiActive{false};
+
+// Ersetzt yield() des Arduino-Kerns (dort als "weak" vorgesehen). Der Webserver wartet bei einer halb
+// angekommenen Anfrage bis zu 5 s in einer Schleife mit yield(). Das lässt die Leerlauf-Aufgabe nicht
+// laufen, der Wachhund startete deshalb nach 3 s das ganze Gateway neu (bis 3.1.1). Alle 10 ms echte Pause.
+extern "C" void yield(void) {
+  static uint32_t lastPauseMs = 0;
+  uint32_t ms = millis();
+  if (ms - lastPauseMs >= 10) { vTaskDelay(1); lastPauseMs = millis(); }
+  else vPortYield();
+}
 
 // ============================ Rollback-Schutz ============================
 // Der Arduino-Kern fragt beim Start, ob die App selbst über "gut" entscheidet.

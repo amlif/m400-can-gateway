@@ -318,6 +318,7 @@ static void task(void *) {
     vTaskDelay(pdMS_TO_TICKS(250));
     Settings s = getCfg();
     bool want = s.mqttOn && s.mqttHost[0] && WiFi.status() == WL_CONNECTED;
+    rides::homeLink = want && connected.load();          // vor jedem continue: unterwegs sicher false
     uint32_t h = hashCfg(s);
     if (!want || h != cfgHash) {
       if (cli) { stopClient(); status = s.mqttOn ? "wartet auf Heim-WLAN" : "aus"; }

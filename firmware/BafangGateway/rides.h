@@ -32,6 +32,7 @@ constexpr uint32_t SECT = 4096, REC = 16, PER_SECT = SECT / REC;
 constexpr uint8_t  SUM_PARTS = 5;                    // 5 × 14 Byte Nutzlast
 constexpr uint32_t ERASE_AHEAD = 16;                 // vorab gelöschte Sektoren (≈ 68 min bei 1 Hz)
 constexpr uint32_t BUF_MAX = 1024;                   // RAM-Puffer, falls unterwegs kein Sektor frei ist
+constexpr uint32_t HOME_END_MS = 30000;              // so lange Stillstand im Heimnetz beendet die Fahrt (seit 3.1.1)
 constexpr uint32_t MIN_SEG_M = 100;                  // kürzere Abschnitte gelten nicht als Fahrt
 constexpr uint8_t  QN = 24;                          // Zusammenfassungen im NVS
 
@@ -120,6 +121,7 @@ static bool decDelta(const Pt &a, const uint8_t *in, Pt &b) {       // false = l
 }
 static std::atomic<bool> heatEvent{false};
 static std::atomic<uint32_t> demoUntil{0};
+static std::atomic<bool> homeLink{false};            // Heimnetz + MQTT verbunden (setzt der MQTT-Task)
 static std::atomic<bool> finishedEvent{false};       // für MQTT: neue Fahrt fertig
 
 // GPS
@@ -568,6 +570,12 @@ static void tick(const Settings &s) {
   if ((still && ms - lastSumWriteMs > 3000) || sumDue) { fixTimes(cur, segStartMs, false); writeSum(cur); }
   if (still || due || sumDue || bufN >= 64) flush();
   if (still || !n.alive) eraseAheadStep();
+
+  // Zu Hause angekommen, Rad noch an: Fahrt gleich abschließen und senden, statt erst beim nächsten Einschalten
+  if (n.alive && !n.demo && homeLink.load() && cur.distM >= MIN_SEG_M && stillSinceMs && ms - stillSinceMs >= HOME_END_MS) {
+    finishSeg("Stand im Heimnetz");
+    return;
+  }
 
   // Motor weg (am Schreibtisch mit USB-Strom 60 s, mit Nachlauf 5 s): Abschnitt beenden
   uint32_t endAfter = (s.holdPin >= 0) ? 5000 : 60000;

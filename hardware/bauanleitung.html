@@ -276,7 +276,7 @@ code{background:#f1f1f1;padding:1px 5px;border-radius:3px}
 <li>Benutzer und Passwort: ein Home-Assistant-Benutzer, den du für das Rad anlegst</li>
 <li>Name des Rades in Home Assistant, und „Automatisch in Home Assistant anmelden“ eingeschaltet lassen</li>
 </ul>
-<p>Danach erscheint in Home Assistant ein Gerät mit Akku, Leistung, Kilometerstand, Energie, letzter Fahrt, Firmware-Update und dem Ereignis „Fahrt beendet“. Fahrten, die noch nicht gesendet sind, schickt das Gateway nach, sobald es wieder zu Hause ist. Vorlagen liegen im Ordner <code>homeassistant/</code>.</p>
+<p>Danach erscheint in Home Assistant ein Gerät mit Akku, Leistung, Kilometerstand, Energie, letzter Fahrt, Firmware-Update und dem Ereignis „Fahrt beendet“. Fahrten, die noch nicht gesendet sind, schickt das Gateway nach, sobald es wieder zu Hause ist. Lass das Rad nach der Fahrt etwa eine Minute im Heim-WLAN an, dann kommt die Fahrt sofort, sonst beim nächsten Einschalten zu Hause. Vorlagen liegen im Ordner <code>homeassistant/</code>.</p>
 <h3>Firmware-Update</h3>
 <p><strong>Von GitHub:</strong> Heim-WLAN eintragen, auf der Seite „Verbindung“ das GitHub-Projekt <code>amlif/m400-can-gateway</code> eintragen und „Nach Update suchen“ tippen. Gibt es eine neuere Version, zeigt die Seite, was neu ist, und du tippst „Jetzt installieren“. Das Gateway lädt die Datei verschlüsselt, prüft ihre Prüfsumme und installiert nur, wenn alles stimmt. Nur im Stand.</p>
 <p><strong>Von Hand:</strong> Unter „Datei von Hand aufspielen“ die Datei <code>bafang-gateway-4mb-update.bin</code> wählen (beim 16-MB-Board <code>bafang-gateway-16mb-update.bin</code>) und „Aufspielen“ tippen.</p>
